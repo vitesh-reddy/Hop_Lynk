@@ -22,6 +22,8 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const clientDistPath = path.join(__dirname, '../frontend/dist');
+const clientUrl = process.env.CLIENT_URL || '';
+const buildClientUrl = (pagePath) => (clientUrl ? `${clientUrl}${pagePath}` : pagePath);
 
 connectDB();
 app.use(requestLogger());
@@ -37,12 +39,12 @@ app.get('/r/:shortCode', async (req, res, next) => {
   try {
     const url = await Url.findOne({ shortCode: req.params.shortCode });
 
-    if (!url) return res.status(404).json({ success: false, message: 'Short URL not found.' });
+    if (!url) return res.redirect(302, buildClientUrl('/link-not-found'));
 
-    if (!url.isActive) return res.status(410).json({ success: false, message: 'This link has been deactivated.' });
+    if (!url.isActive) return res.redirect(302, buildClientUrl('/link-expired'));
 
     if (url.expiresAt && new Date() > new Date(url.expiresAt))
-      return res.status(410).json({ success: false, message: 'This link has expired.' });
+      return res.redirect(302, buildClientUrl('/link-expired'));
 
     // Redirect user immediately
     res.redirect(302, url.originalUrl);

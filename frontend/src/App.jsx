@@ -9,6 +9,8 @@ import { LoginPage } from './pages/LoginPage';
 import { SignupPage } from './pages/SignupPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
+import { LinkNotFoundPage } from './pages/LinkNotFoundPage';
+import { LinkExpiredPage } from './pages/LinkExpiredPage';
 
 const AppRoutes = () => {
   const { checkAuth } = useAuthStore();
@@ -22,6 +24,8 @@ const AppRoutes = () => {
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/signup" element={<SignupPage />} />
+      <Route path="/link-not-found" element={<LinkNotFoundPage />} />
+      <Route path="/link-expired" element={<LinkExpiredPage />} />
       <Route
         path="/dashboard"
         element={
