@@ -34,11 +34,11 @@ export const LandingPage = () => {
   const { isAuthenticated } = useAuthStore();
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] surface-grid">
+    <div className="min-h-screen bg-(--bg) surface-grid">
       <header className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <img src="/logo.png" alt="Hop Lynk Logo" className="w-10 h-10 object-contain rounded" />
-          <span className="font-semibold text-lg text-[var(--text-primary)]">Hop Lynk</span>
+          <span className="font-semibold text-lg text-(--text-primary)">Hop Lynk</span>
         </div>
         <div className="flex items-center gap-3">
           <ThemeToggle />
@@ -54,7 +54,7 @@ export const LandingPage = () => {
             <>
               <Link
                 to="/login"
-                className="px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                className="px-3 py-2 text-sm font-medium text-(--text-secondary) hover:text-(--text-primary) transition-colors"
                 id="landing-login-btn"
               >
                 Sign in
@@ -74,11 +74,11 @@ export const LandingPage = () => {
       <main className="max-w-6xl mx-auto px-6 pb-20">
         <section className="grid lg:grid-cols-2 gap-10 items-center pt-10 pb-14">
           <div>
-            <p className="text-xs uppercase tracking-[0.2em] text-[var(--text-muted)]">Productive links</p>
-            <h1 className="text-4xl sm:text-5xl font-semibold leading-tight mt-4 text-[var(--text-primary)]">
+            <p className="text-xs uppercase tracking-[0.2em] text-(--text-muted)">Productive links</p>
+            <h1 className="text-4xl sm:text-5xl font-semibold leading-tight mt-4 text-(--text-primary)">
               A URL workspace that stays sharp as you scale.
             </h1>
-            <p className="text-base sm:text-lg text-[var(--text-secondary)] mt-4 max-w-lg">
+            <p className="text-base sm:text-lg text-(--text-secondary) mt-4 max-w-lg">
               Shorten, tag, and measure links with a clean dashboard that feels like part of your product stack.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -92,43 +92,43 @@ export const LandingPage = () => {
               <Link
                 to="/login"
                 id="hero-cta-login"
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold rounded-lg border border-[var(--border)] text-[var(--text-primary)] hover:bg-[var(--surface)] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm font-semibold rounded-lg border border-(--border) text-(--text-primary) hover:bg-(--surface) transition-colors"
               >
                 View dashboard
               </Link>
             </div>
-            <div className="mt-6 flex items-center gap-4 text-xs text-[var(--text-muted)]">
-              <span className="px-2 py-1 rounded border border-[var(--border)] bg-[var(--surface)]">No credit card</span>
-              <span className="px-2 py-1 rounded border border-[var(--border)] bg-[var(--surface)]">2 min setup</span>
+            <div className="mt-6 flex items-center gap-4 text-xs text-(--text-muted)">
+              <span className="px-2 py-1 rounded border border-(--border) bg-(--surface)">No credit card</span>
+              <span className="px-2 py-1 rounded border border-(--border) bg-(--surface)">2 min setup</span>
             </div>
           </div>
 
-          <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 shadow-xl">
-            <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+          <div className="bg-(--card) border border-(--border) rounded-xl p-5 shadow-xl">
+            <div className="flex items-center justify-between text-xs text-(--text-muted)">
               <span>Overview</span>
               <span>Last 7 days</span>
             </div>
-            <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--bg)] p-4">
+            <div className="mt-4 rounded-lg border border-(--border) bg-(--bg) p-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-xs text-[var(--text-muted)]">Active links</p>
-                  <p className="text-2xl font-semibold text-[var(--text-primary)]">124</p>
+                  <p className="text-xs text-(--text-muted)">Active links</p>
+                  <p className="text-2xl font-semibold text-(--text-primary)">124</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-xs text-[var(--text-muted)]">Clicks</p>
-                  <p className="text-2xl font-semibold text-[var(--text-primary)]">14.2k</p>
+                  <p className="text-xs text-(--text-muted)">Clicks</p>
+                  <p className="text-2xl font-semibold text-(--text-primary)">14.2k</p>
                 </div>
               </div>
-              <div className="mt-4 h-20 rounded-md border border-[var(--border)] bg-[var(--surface)]" />
+              <div className="mt-4 h-20 rounded-md border border-(--border) bg-(--surface)" />
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
-              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
-                <p className="text-xs text-[var(--text-muted)]">Top referrer</p>
-                <p className="text-sm font-medium text-[var(--text-primary)]">/product-hunt</p>
+              <div className="rounded-lg border border-(--border) bg-(--surface) p-3">
+                <p className="text-xs text-(--text-muted)">Top referrer</p>
+                <p className="text-sm font-medium text-(--text-primary)">/product-hunt</p>
               </div>
-              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3">
-                <p className="text-xs text-[var(--text-muted)]">Top country</p>
-                <p className="text-sm font-medium text-[var(--text-primary)]">United States</p>
+              <div className="rounded-lg border border-(--border) bg-(--surface) p-3">
+                <p className="text-xs text-(--text-muted)">Top country</p>
+                <p className="text-sm font-medium text-(--text-primary)">United States</p>
               </div>
             </div>
           </div>
@@ -136,24 +136,24 @@ export const LandingPage = () => {
 
         <section className="pb-14">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-[var(--text-primary)]">Product preview</h2>
-            <span className="text-xs text-[var(--text-muted)]">Clean, focused analytics</span>
+            <h2 className="text-lg font-semibold text-(--text-primary)">Product preview</h2>
+            <span className="text-xs text-(--text-muted)">Clean, focused analytics</span>
           </div>
           <div className="grid lg:grid-cols-3 gap-4">
-            <div className="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
-              <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
+            <div className="lg:col-span-2 bg-(--card) border border-(--border) rounded-xl p-5">
+              <div className="flex items-center justify-between text-xs text-(--text-muted)">
                 <span>Clicks over time</span>
                 <span>30 days</span>
               </div>
-              <div className="mt-4 h-40 rounded-lg border border-[var(--border)] bg-[var(--bg)]" />
+              <div className="mt-4 h-40 rounded-lg border border-(--border) bg-(--bg)" />
             </div>
-            <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5">
-              <p className="text-xs text-[var(--text-muted)]">Recent links</p>
+            <div className="bg-(--card) border border-(--border) rounded-xl p-5">
+              <p className="text-xs text-(--text-muted)">Recent links</p>
               <div className="mt-4 space-y-3">
                 {['/launch', '/docs', '/newsletter'].map((item) => (
                   <div key={item} className="flex items-center justify-between text-sm">
-                    <span className="text-[var(--text-secondary)]">{item}</span>
-                    <span className="text-[var(--text-muted)]">+12%</span>
+                    <span className="text-(--text-secondary)">{item}</span>
+                    <span className="text-(--text-muted)">+12%</span>
                   </div>
                 ))}
               </div>
@@ -163,26 +163,26 @@ export const LandingPage = () => {
 
         <section className="pb-16">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold text-[var(--text-primary)]">Built for real teams</h2>
-            <span className="text-xs text-[var(--text-muted)]">Product-grade UI, not marketing fluff</span>
+            <h2 className="text-lg font-semibold text-(--text-primary)">Built for real teams</h2>
+            <span className="text-xs text-(--text-muted)">Product-grade UI, not marketing fluff</span>
           </div>
           <div className="grid grid-cols-6 gap-4">
             {bento.map((item) => (
               <div
                 key={item.title}
-                className={`${item.span} bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 hover:border-[var(--color-brand-500)]/40 transition-colors`}
+                className={`${item.span} bg-(--card) border border-(--border) rounded-xl p-5 hover:border-(--color-brand-500)]/40 transition-colors`}
               >
-                <p className="text-sm font-semibold text-[var(--text-primary)]">{item.title}</p>
-                <p className="text-xs text-[var(--text-muted)] mt-2">{item.description}</p>
+                <p className="text-sm font-semibold text-(--text-primary)">{item.title}</p>
+                <p className="text-xs text-(--text-muted) mt-2">{item.description}</p>
               </div>
             ))}
           </div>
         </section>
 
-        <section className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <section className="bg-(--card) border border-(--border) rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h3 className="text-lg font-semibold text-[var(--text-primary)]">Ready to tidy your links?</h3>
-            <p className="text-sm text-[var(--text-muted)] mt-1">Spin up your workspace in minutes.</p>
+            <h3 className="text-lg font-semibold text-(--text-primary)">Ready to tidy your links?</h3>
+            <p className="text-sm text-(--text-muted) mt-1">Spin up your workspace in minutes.</p>
           </div>
           <Link
             to="/signup"
@@ -193,7 +193,7 @@ export const LandingPage = () => {
         </section>
       </main>
 
-      <footer className="text-center pb-8 text-xs text-[var(--text-muted)]">
+      <footer className="text-center pb-8 text-xs text-(--text-muted)">
         © {new Date().getFullYear()} Hop Lynk. Built for focused teams.
       </footer>
     </div>

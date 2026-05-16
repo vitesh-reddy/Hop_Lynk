@@ -17,10 +17,10 @@ export const UrlPagination = ({ pagination, onPageChange }) => {
   };
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[var(--border)]">
-      <p className="text-sm text-[var(--text-muted)]">
-        Showing <span className="font-medium text-[var(--text-secondary)]">{start}–{end}</span> of{' '}
-        <span className="font-medium text-[var(--text-secondary)]">{total}</span> URLs
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-(--border)">
+      <p className="text-sm text-(--text-muted)">
+        Showing <span className="font-medium text-(--text-secondary)">{start}–{end}</span> of{' '}
+        <span className="font-medium text-(--text-secondary)">{total}</span> URLs
       </p>
 
       <div className="flex items-center gap-1">
@@ -37,7 +37,7 @@ export const UrlPagination = ({ pagination, onPageChange }) => {
         {page > 3 && (
           <>
             <Button variant="ghost" size="sm" onClick={() => onPageChange(1)}>1</Button>
-            {page > 4 && <span className="text-[var(--text-muted)] px-1">…</span>}
+            {page > 4 && <span className="text-(--text-muted) px-1">…</span>}
           </>
         )}
 
@@ -55,7 +55,7 @@ export const UrlPagination = ({ pagination, onPageChange }) => {
 
         {page < pages - 2 && (
           <>
-            {page < pages - 3 && <span className="text-[var(--text-muted)] px-1">…</span>}
+            {page < pages - 3 && <span className="text-(--text-muted) px-1">…</span>}
             <Button variant="ghost" size="sm" onClick={() => onPageChange(pages)}>{pages}</Button>
           </>
         )}

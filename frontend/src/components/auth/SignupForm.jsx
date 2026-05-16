@@ -64,7 +64,7 @@ export const SignupForm = () => {
           <button
             type="button"
             onClick={() => setShowPassword((s) => !s)}
-            className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors"
+            className="text-(--text-muted) hover:text-(--text-secondary) transition-colors"
             tabIndex={-1}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -98,9 +98,9 @@ export const SignupForm = () => {
         Create account
       </Button>
 
-      <p className="text-center text-sm text-[var(--text-muted)]">
+      <p className="text-center text-sm text-(--text-muted)">
         Already have an account?{' '}
-        <Link to="/login" className="text-[var(--color-brand-600)] hover:text-[var(--color-brand-500)] font-medium transition-colors">
+        <Link to="/login" className="text-(--color-brand-600) hover:text-(--color-brand-500) font-medium transition-colors">
           Sign in
         </Link>
       </p>

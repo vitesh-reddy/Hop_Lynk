@@ -35,7 +35,7 @@ export const LoginForm = () => {
     <button
       type="button"
       onClick={() => setShowPassword((s) => !s)}
-      className="text-[var(--text-muted)] hover:text-[var(--text-secondary)] transition-colors"
+      className="text-(--text-muted) hover:text-(--text-secondary) transition-colors"
       tabIndex={-1}
       aria-label={showPassword ? 'Hide password' : 'Show password'}
     >
@@ -84,9 +84,9 @@ export const LoginForm = () => {
         Sign in
       </Button>
 
-      <p className="text-center text-sm text-[var(--text-muted)]">
+      <p className="text-center text-sm text-(--text-muted)">
         Don&apos;t have an account?{' '}
-        <Link to="/signup" className="text-[var(--color-brand-600)] hover:text-[var(--color-brand-500)] font-medium transition-colors">
+        <Link to="/signup" className="text-(--color-brand-600) hover:text-(--color-brand-500) font-medium transition-colors">
           Create one free
         </Link>
       </p>

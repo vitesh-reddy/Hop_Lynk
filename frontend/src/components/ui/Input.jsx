@@ -8,14 +8,14 @@ export const Input = forwardRef(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-sm font-medium text-[var(--text-secondary)]"
+            className="text-sm font-medium text-(--text-secondary)"
           >
             {label}
           </label>
         )}
         <div className="relative flex items-center">
           {leftIcon && (
-            <span className="absolute left-3 text-[var(--text-muted)] pointer-events-none flex items-center">
+            <span className="absolute left-3 text-(--text-muted) pointer-events-none flex items-center">
               {leftIcon}
             </span>
           )}
@@ -24,10 +24,10 @@ export const Input = forwardRef(
             id={inputId}
             className={`
               w-full px-3.5 py-2.5 text-sm
-              bg-[var(--surface)] border rounded-lg
-              text-[var(--text-primary)] placeholder:text-[var(--text-muted)]
+              bg-(--surface) border rounded-lg
+              text-(--text-primary) placeholder:text-(--text-muted)]
               transition-all duration-200 input-ring
-              ${error ? 'border-red-500/70' : 'border-[var(--border)] focus:border-[var(--color-brand-500)]'}
+              ${error ? 'border-red-500/70' : 'border-(--border) focus:border-(--color-brand-500)]'}
               ${leftIcon ? 'pl-10' : ''}
               ${rightElement ? 'pr-10' : ''}
               ${className}
@@ -39,7 +39,7 @@ export const Input = forwardRef(
           )}
         </div>
         {error && <p className="text-xs text-red-400 flex items-center gap-1">⚠ {error}</p>}
-        {hint && !error && <p className="text-xs text-[var(--text-muted)]">{hint}</p>}
+        {hint && !error && <p className="text-xs text-(--text-muted)">{hint}</p>}
       </div>
     );
   }

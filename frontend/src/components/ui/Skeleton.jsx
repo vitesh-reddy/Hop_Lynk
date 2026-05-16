@@ -9,7 +9,7 @@ export const Skeleton = ({ className = '', count = 1 }) => {
 };
 
 export const SkeletonCard = () => (
-  <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+  <div className="bg-(--card) border border-(--border) rounded-xl p-5 space-y-3">
     <div className="flex items-start justify-between">
       <Skeleton className="h-5 w-48" />
       <Skeleton className="h-5 w-16" />
@@ -27,7 +27,7 @@ export const SkeletonCard = () => (
 export const SkeletonTable = ({ rows = 5 }) => (
   <div className="space-y-2">
     {Array.from({ length: rows }).map((_, i) => (
-      <div key={i} className="flex items-center gap-4 p-4 bg-[var(--card)] border border-[var(--border)] rounded-lg">
+      <div key={i} className="flex items-center gap-4 p-4 bg-(--card) border border-(--border) rounded-lg">
         <Skeleton className="h-4 flex-1" />
         <Skeleton className="h-4 w-24" />
         <Skeleton className="h-4 w-16" />
@@ -42,7 +42,7 @@ export const SkeletonTable = ({ rows = 5 }) => (
 );
 
 export const SkeletonStatCard = () => (
-  <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-2">
+  <div className="bg-(--card) border border-(--border) rounded-xl p-5 space-y-2">
     <Skeleton className="h-4 w-24" />
     <Skeleton className="h-8 w-16" />
   </div>

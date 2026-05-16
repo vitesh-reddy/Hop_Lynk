@@ -3,7 +3,7 @@ import { Sidebar } from '../components/shared/Sidebar';
 
 export const DashboardLayout = ({ children }) => {
   return (
-    <div className="min-h-screen bg-[var(--bg)] flex flex-col">
+    <div className="min-h-screen bg-(--bg) flex flex-col">
       <Navbar />
       <div className="flex-1 min-w-0 flex">
         <Sidebar />

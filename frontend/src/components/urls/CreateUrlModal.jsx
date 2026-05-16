@@ -53,7 +53,7 @@ export const CreateUrlModal = ({ isOpen, onClose, onCreated }) => {
         <button
           type="button"
           onClick={() => setShowAdvanced((s) => !s)}
-          className="flex items-center gap-2 text-sm text-[var(--color-brand-600)] hover:text-[var(--color-brand-500)] transition-colors"
+          className="flex items-center gap-2 text-sm text-(--color-brand-600) hover:text-(--color-brand-500) transition-colors"
         >
           <svg className={`w-4 h-4 transition-transform ${showAdvanced ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -62,7 +62,7 @@ export const CreateUrlModal = ({ isOpen, onClose, onCreated }) => {
         </button>
 
         {showAdvanced && (
-          <div className="space-y-4 p-4 bg-[var(--bg)] rounded-lg border border-[var(--border)] animate-fade-in-up">
+          <div className="space-y-4 p-4 bg-(--bg) rounded-lg border border-(--border) animate-fade-in-up">
             <Input
               label="Custom alias (optional)"
               id="create-alias-input"
@@ -73,14 +73,14 @@ export const CreateUrlModal = ({ isOpen, onClose, onCreated }) => {
               {...register('customAlias', { validate: validateAlias })}
             />
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="create-expiry-input" className="text-sm font-medium text-[var(--text-secondary)]">
+              <label htmlFor="create-expiry-input" className="text-sm font-medium text-(--text-secondary)">
                 Expiration date (optional)
               </label>
               <input
                 id="create-expiry-input"
                 type="datetime-local"
                 min={minDate}
-                className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] input-ring focus:border-[var(--color-brand-500)] transition-all"
+                className="w-full px-3.5 py-2.5 text-sm bg-(--surface) border border-(--border) rounded-lg text-(--text-primary) input-ring focus:border-(--color-brand-500) transition-all"
                 {...register('expiresAt')}
               />
             </div>

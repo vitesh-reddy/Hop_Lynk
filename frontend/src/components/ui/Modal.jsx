@@ -43,14 +43,14 @@ export const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
       <div
         className={`
           relative w-full ${sizeClasses[size]}
-          bg-[var(--card)] border border-[var(--border)]
+          bg-(--card) border border-(--border)]
           rounded-xl shadow-xl
           animate-fade-in-up
         `}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)]">
-          <h2 className="text-base font-semibold text-[var(--text-primary)]">{title}</h2>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-(--border)">
+          <h2 className="text-base font-semibold text-(--text-primary)">{title}</h2>
           <Button
             variant="ghost"
             size="icon"

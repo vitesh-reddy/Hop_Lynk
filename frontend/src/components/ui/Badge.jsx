@@ -2,8 +2,8 @@ const variants = {
   active: 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/25',
   inactive: 'bg-red-500/10 text-red-500 border border-red-500/25',
   expired: 'bg-amber-500/10 text-amber-500 border border-amber-500/25',
-  brand: 'bg-[var(--color-brand-500)]/10 text-[var(--color-brand-600)] border border-[var(--color-brand-500)]/25',
-  neutral: 'bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--border)]',
+  brand: 'bg-(--color-brand-500)]/10 text-(--color-brand-600) border border-(--color-brand-500)]/25',
+  neutral: 'bg-(--bg) text-(--text-secondary) border border-(--border)]',
 };
 
 export const Badge = ({ children, variant = 'neutral', className = '' }) => {

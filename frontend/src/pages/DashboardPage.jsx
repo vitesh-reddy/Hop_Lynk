@@ -12,13 +12,13 @@ import { Button } from '../components/ui/Button';
 import { formatNumber } from '../utils/formatters';
 
 const StatPill = ({ label, value, isLoading }) => (
-  <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 flex-1 min-w-36">
+  <div className="bg-(--card) border border-(--border) rounded-xl px-4 py-3 flex-1 min-w-36">
     {isLoading ? (
       <SkeletonStatCard />
     ) : (
       <>
-        <p className="text-xl font-semibold text-[var(--text-primary)]">{formatNumber(value)}</p>
-        <p className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] mt-0.5">{label}</p>
+        <p className="text-xl font-semibold text-(--text-primary)">{formatNumber(value)}</p>
+        <p className="text-[11px] uppercase tracking-wider text-(--text-muted) mt-0.5">{label}</p>
       </>
     )}
   </div>
@@ -89,11 +89,11 @@ export const DashboardPage = () => {
     <DashboardLayout>
       {/* Page Header */}
       <div className="mb-6 animate-fade-in-up">
-        <h1 className="text-2xl font-semibold text-[var(--text-primary)]">
+        <h1 className="text-2xl font-semibold text-(--text-primary)">
           Good {new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 18 ? 'afternoon' : 'evening'},{' '}
           {user?.name || 'there'}
         </h1>
-        <p className="text-sm text-[var(--text-muted)] mt-1">Track and maintain your active links</p>
+        <p className="text-sm text-(--text-muted) mt-1">Track and maintain your active links</p>
       </div>
 
       {/* Stats Row */}
@@ -104,8 +104,8 @@ export const DashboardPage = () => {
       </div>
 
       {/* Main Card */}
-      <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 px-5 py-4 border-b border-[var(--border)]">
+      <div className="bg-(--card) border border-(--border) rounded-xl">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 px-5 py-4 border-b border-(--border)">
           <div className="relative flex-1 w-full">
             <input
               id="dashboard-search"
@@ -113,13 +113,13 @@ export const DashboardPage = () => {
               value={search}
               onChange={handleSearch}
               placeholder="Search links or aliases"
-              className="w-full px-3.5 py-2 text-sm bg-[var(--bg)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] placeholder:text-[var(--text-muted)] input-ring focus:border-[var(--color-brand-500)] transition-all"
+              className="w-full px-3.5 py-2 text-sm bg-(--bg) border border-(--border) rounded-lg text-(--text-primary) placeholder:text-(--text-muted) input-ring focus:border-brand-500 transition-all"
             />
           </div>
           <Button
             onClick={() => setShowCreate(true)}
             id="create-url-btn"
-            className="flex-shrink-0"
+            className="shrink-0"
           >
             Create link
           </Button>

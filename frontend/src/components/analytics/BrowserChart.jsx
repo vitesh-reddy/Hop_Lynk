@@ -5,8 +5,8 @@ const COLORS = ['#14b8a6', '#0ea5e9', '#f59e0b', '#22c55e', '#ef4444', '#64748b'
 const CustomTooltip = ({ active, payload }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 shadow-xl text-sm">
-      <p className="font-medium text-[var(--text-primary)]">{payload[0].name}</p>
+    <div className="bg-(--card) border border-(--border) rounded-xl px-4 py-3 shadow-xl text-sm">
+      <p className="font-medium text-(--text-primary)">{payload[0].name}</p>
       <p style={{ color: payload[0].payload.fill }}>{payload[0].value} clicks</p>
     </div>
   );
@@ -17,9 +17,9 @@ const DonutChart = ({ data, title }) => {
 
   return (
     <div>
-      <h3 className="text-sm font-semibold text-[var(--text-secondary)] mb-4">{title}</h3>
+      <h3 className="text-sm font-semibold text-(--text-secondary) mb-4">{title}</h3>
       {!data || data.length === 0 ? (
-        <div className="h-48 flex items-center justify-center text-[var(--text-muted)] text-sm">No data</div>
+        <div className="h-48 flex items-center justify-center text-(--text-muted) text-sm">No data</div>
       ) : (
         <ResponsiveContainer width="100%" height={200}>
           <PieChart>

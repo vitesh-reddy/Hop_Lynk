@@ -3,7 +3,7 @@ export const LoadingSpinner = ({ size = 'md', className = '' }) => {
   return (
     <div className={`flex items-center justify-center ${className}`}>
       <svg
-        className={`animate-spin text-[var(--color-brand-600)] ${sizes[size]}`}
+        className={`animate-spin text-(--color-brand-600) ${sizes[size]}`}
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 24 24"

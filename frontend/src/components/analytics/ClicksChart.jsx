@@ -11,9 +11,9 @@ import {
 const CustomTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div className="bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 shadow-xl text-sm">
-      <p className="font-medium text-[var(--text-primary)]">{label}</p>
-      <p className="text-[var(--color-brand-600)]">{payload[0].value} clicks</p>
+    <div className="bg-(--card) border border-(--border) rounded-xl px-4 py-3 shadow-xl text-sm">
+      <p className="font-medium text-(--text-primary)">{label}</p>
+      <p className="text-(--color-brand-600)">{payload[0].value} clicks</p>
     </div>
   );
 };
@@ -21,7 +21,7 @@ const CustomTooltip = ({ active, payload, label }) => {
 export const ClicksChart = ({ data }) => {
   if (!data || data.length === 0) {
     return (
-      <div className="h-64 flex items-center justify-center text-[var(--text-muted)] text-sm">
+      <div className="h-64 flex items-center justify-center text-(--text-muted) text-sm">
         No click data available yet
       </div>
     );

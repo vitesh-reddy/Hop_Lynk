@@ -62,18 +62,18 @@ export const EditUrlModal = ({ isOpen, onClose, url, onUpdated }) => {
           {...register('customAlias', { validate: validateAlias })}
         />
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="edit-expiry-input" className="text-sm font-medium text-[var(--text-secondary)]">
+          <label htmlFor="edit-expiry-input" className="text-sm font-medium text-(--text-secondary)">
             Expiration date
           </label>
           <input
             id="edit-expiry-input"
             type="datetime-local"
             min={minDate}
-            className="w-full px-3.5 py-2.5 text-sm bg-[var(--surface)] border border-[var(--border)] rounded-lg text-[var(--text-primary)] input-ring focus:border-[var(--color-brand-500)] transition-all"
+            className="w-full px-3.5 py-2.5 text-sm bg-(--surface) border border-(--border) rounded-lg text-(--text-primary) input-ring focus:border-(--color-brand-500) transition-all"
             {...register('expiresAt')}
           />
           {url?.expiresAt && (
-            <p className="text-xs text-[var(--text-muted)]">Current: {formatDate(url.expiresAt)}</p>
+            <p className="text-xs text-(--text-muted)">Current: {formatDate(url.expiresAt)}</p>
           )}
         </div>
 

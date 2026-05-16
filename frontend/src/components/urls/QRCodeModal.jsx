@@ -42,7 +42,7 @@ export const QRCodeModal = ({ isOpen, onClose, url }) => {
       <div className="flex flex-col items-center gap-6">
         <div
           ref={qrRef}
-          className="p-4 bg-white rounded-xl border border-[var(--border)] shadow-md"
+          className="p-4 bg-white rounded-xl border border-(--border) shadow-md"
         >
           <QRCodeSVG
             value={shortUrl}
@@ -54,8 +54,8 @@ export const QRCodeModal = ({ isOpen, onClose, url }) => {
         </div>
 
         <div className="w-full text-center space-y-1">
-          <p className="text-xs text-[var(--text-muted)]">Short URL</p>
-          <p className="text-sm font-medium text-[var(--color-brand-600)] break-all">{shortUrl}</p>
+          <p className="text-xs text-(--text-muted)">Short URL</p>
+          <p className="text-sm font-medium text-(--color-brand-600) break-all">{shortUrl}</p>
         </div>
 
         <div className="flex gap-3 w-full">

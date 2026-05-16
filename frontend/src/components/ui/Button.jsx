@@ -4,13 +4,13 @@ const variants = {
   primary:
     'btn-gradient text-white font-semibold shadow-sm',
   secondary:
-    'bg-[var(--surface)] border border-[var(--border)] text-[var(--text-primary)] hover:bg-[var(--bg)] transition-colors',
+    'bg-(--surface) border border-(--border) text-(--text-primary) hover:bg-(--bg) transition-colors',
   ghost:
-    'bg-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--border)]/60 transition-colors',
+    'bg-transparent text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--border)]/60 transition-colors',
   danger:
     'bg-red-500/10 border border-red-500/30 text-red-500 hover:bg-red-500/20 transition-colors',
   outline:
-    'border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--text-primary)] hover:text-[var(--text-primary)] transition-colors',
+    'border border-(--border) text-(--text-secondary) hover:border-(--text-primary) hover:text-(--text-primary) transition-colors',
 };
 
 const sizes = {
@@ -41,7 +41,7 @@ export const Button = forwardRef(
           inline-flex items-center justify-center gap-2 font-medium
           cursor-pointer select-none
           disabled:opacity-50 disabled:cursor-not-allowed
-          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand-500)] focus-visible:ring-offset-2
+          focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--color-brand-500) focus-visible:ring-offset-2
           ${variants[variant]}
           ${sizes[size]}
           ${className}
