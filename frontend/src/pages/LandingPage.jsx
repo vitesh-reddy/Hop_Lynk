@@ -1,6 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import { ThemeToggle } from '../components/shared/ThemeToggle';
+import api from '../services/api';
+import { formatNumber } from '../utils/formatters';
 
 const bento = [
   {
@@ -32,6 +35,29 @@ const bento = [
 
 export const LandingPage = () => {
   const { isAuthenticated } = useAuthStore();
+  const [overview, setOverview] = useState(null);
+  const [isLoadingOverview, setIsLoadingOverview] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const fetchOverview = async () => {
+      setIsLoadingOverview(true);
+      try {
+        const { data } = await api.get('/api/public/overview');
+        if (!cancelled) setOverview(data.data);
+      } catch {
+        if (!cancelled) setOverview(null);
+      } finally {
+        if (!cancelled) setIsLoadingOverview(false);
+      }
+    };
+
+    fetchOverview();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <div className="min-h-screen bg-(--bg) surface-grid">
@@ -112,23 +138,36 @@ export const LandingPage = () => {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-xs text-(--text-muted)">Active links</p>
-                  <p className="text-2xl font-semibold text-(--text-primary)">124</p>
+                  <p className="text-2xl font-semibold text-(--text-primary)">
+                    {isLoadingOverview ? '—' : formatNumber(overview?.activeLinks || 0)}
+                  </p>
                 </div>
                 <div className="text-right">
                   <p className="text-xs text-(--text-muted)">Clicks</p>
-                  <p className="text-2xl font-semibold text-(--text-primary)">14.2k</p>
+                  <p className="text-2xl font-semibold text-(--text-primary)">
+                    {isLoadingOverview ? '—' : formatNumber(overview?.totalClicks || 0)}
+                  </p>
                 </div>
               </div>
-              <div className="mt-4 h-20 rounded-md border border-(--border) bg-(--surface)" />
+              <div className="mt-4 rounded-md border border-(--border) bg-(--surface) px-4 py-3">
+                <p className="text-xs text-(--text-muted)">Clicks in the last 7 days</p>
+                <p className="text-lg font-semibold text-(--text-primary) mt-1">
+                  {isLoadingOverview ? '—' : formatNumber(overview?.clicksLast7Days || 0)}
+                </p>
+              </div>
             </div>
             <div className="mt-4 grid grid-cols-2 gap-3">
               <div className="rounded-lg border border-(--border) bg-(--surface) p-3">
                 <p className="text-xs text-(--text-muted)">Top referrer</p>
-                <p className="text-sm font-medium text-(--text-primary)">/product-hunt</p>
+                <p className="text-sm font-medium text-(--text-primary)">
+                  {isLoadingOverview ? '—' : overview?.topReferrer || 'Direct'}
+                </p>
               </div>
               <div className="rounded-lg border border-(--border) bg-(--surface) p-3">
                 <p className="text-xs text-(--text-muted)">Top country</p>
-                <p className="text-sm font-medium text-(--text-primary)">United States</p>
+                <p className="text-sm font-medium text-(--text-primary)">
+                  {isLoadingOverview ? '—' : overview?.topCountry || 'Unknown'}
+                </p>
               </div>
             </div>
           </div>
@@ -148,14 +187,26 @@ export const LandingPage = () => {
               <div className="mt-4 h-40 rounded-lg border border-(--border) bg-(--bg)" />
             </div>
             <div className="bg-(--card) border border-(--border) rounded-xl p-5">
-              <p className="text-xs text-(--text-muted)">Recent links</p>
+              <p className="text-xs text-(--text-muted)">Totals</p>
               <div className="mt-4 space-y-3">
-                {['/launch', '/docs', '/newsletter'].map((item) => (
-                  <div key={item} className="flex items-center justify-between text-sm">
-                    <span className="text-(--text-secondary)">{item}</span>
-                    <span className="text-(--text-muted)">+12%</span>
-                  </div>
-                ))}
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-(--text-secondary)">Total links</span>
+                  <span className="text-(--text-primary)">
+                    {isLoadingOverview ? '—' : formatNumber(overview?.totalUrls || 0)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-(--text-secondary)">Active links</span>
+                  <span className="text-(--text-primary)">
+                    {isLoadingOverview ? '—' : formatNumber(overview?.activeLinks || 0)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-(--text-secondary)">Clicks (7d)</span>
+                  <span className="text-(--text-primary)">
+                    {isLoadingOverview ? '—' : formatNumber(overview?.clicksLast7Days || 0)}
+                  </span>
+                </div>
               </div>
             </div>
           </div>

@@ -7,6 +7,7 @@ import connectDB from './config/db.js';
 import authRoutes from './routes/auth.routes.js';
 import urlRoutes from './routes/url.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
+import publicRoutes from './routes/public.routes.js';
 import { requestLogger } from './middleware/logger.middleware.js';
 import { securityHeaders } from './middleware/security.middleware.js';
 import { corsMiddleware } from './middleware/cors.middleware.js';
@@ -66,6 +67,7 @@ app.get('/r/:shortCode', async (req, res, next) => {
 app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api/urls', urlRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/public', publicRoutes);
 
 app.use(apiNotFound);
 

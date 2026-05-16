@@ -96,7 +96,7 @@ export const AnalyticsPage = () => {
               </a>
               <button
                 onClick={handleCopy}
-                className="text-(--text-muted) hover:text-(--text-secondary) transition-colors flex-shrink-0"
+                className="text-(--text-muted) hover:text-(--text-secondary) transition-colors shrink-0"
                 title="Copy short URL"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
