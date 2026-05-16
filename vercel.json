@@ -11,6 +11,6 @@
   "rewrites": [
     { "source": "/api/:path*", "destination": "/backend/server.js" },
     { "source": "/r/:path*", "destination": "/backend/server.js" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/:path*", "destination": "/index.html" }
   ]
 }
