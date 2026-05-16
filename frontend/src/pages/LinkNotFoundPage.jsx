@@ -6,8 +6,8 @@ export const LinkNotFoundPage = () => {
     <div className="min-h-screen bg-(--bg) surface-grid">
       <header className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <img src="/logo.png" alt="Lynk logo" className="w-10 h-10 object-contain rounded" />
-          <span className="font-semibold text-lg text-(--text-primary)">Lynk</span>
+          <img src="/logo.png" alt="Hop Lynk logo" className="w-10 h-10 object-contain rounded" />
+          <span className="font-semibold text-lg text-(--text-primary)">Hop Lynk</span>
         </div>
         <ThemeToggle />
       </header>
@@ -54,7 +54,7 @@ export const LinkNotFoundPage = () => {
                 <ul className="mt-2 space-y-1 text-sm text-(--text-secondary)">
                   <li>Ask for a fresh link</li>
                   <li>Check the original message</li>
-                  <li>Create a new Lynk</li>
+                  <li>Create a new Hop Lynk</li>
                 </ul>
               </div>
             </div>
