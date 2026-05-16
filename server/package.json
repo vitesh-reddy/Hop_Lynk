@@ -1,5 +1,5 @@
 {
-  "name": "urlshortener-backend",
+  "name": "urlshortener-server",
   "version": "1.0.0",
   "description": "Production-ready URL Shortener API — Node.js + Express + MongoDB",
   "type": "module",

@@ -29,7 +29,7 @@ A full-stack URL Shortener built with **MongoDB, Express, React, and Node.js**. 
 
 ```
 URL Shortener/
-├── backend/          # Express API
+├── server/          # Express API
 │   ├── config/       # MongoDB connection
 │   ├── controllers/  # Route handlers
 │   ├── middleware/   # Auth, error, tracking
@@ -37,7 +37,7 @@ URL Shortener/
 │   ├── routes/       # API routes
 │   ├── services/     # Business logic
 │   └── utils/        # JWT, nanoid, UA parser, validators
-└── frontend/         # React app
+└── client/         # React app
     └── src/
         ├── components/   # UI, auth, url, analytics components
         ├── context/      # ThemeContext
@@ -61,7 +61,7 @@ URL Shortener/
 ### 1. Clone & Setup Backend
 
 ```bash
-cd backend
+cd server
 cp .env.example .env
 # Edit .env — set MONGO_URI and JWT_SECRET
 npm install
@@ -71,18 +71,18 @@ npm run dev
 ### 2. Setup Frontend
 
 ```bash
-cd frontend
+cd client
 npm install
 npm run dev
 ```
 
-The app will be at **http://localhost:5173**, backend at **http://localhost:5000**.
+The app will be at **http://localhost:5173**, server at **http://localhost:5000**.
 
 ---
 
 ## Environment Variables
 
-### `backend/.env`
+### `server/.env`
 
 ```env
 PORT=5000
@@ -93,7 +93,7 @@ CLIENT_URL=http://localhost:5173
 NODE_ENV=development
 ```
 
-### `frontend/.env`
+### `client/.env`
 
 ```env
 VITE_API_URL=http://localhost:5000
@@ -143,7 +143,7 @@ VITE_APP_NAME=Hop Lynk
 
 ### Frontend (e.g., Vercel / Netlify)
 
-1. Set `VITE_API_URL` to your production backend URL
+1. Set `VITE_API_URL` to your production server URL
 2. Build command: `npm run build`
 3. Publish directory: `dist`
 4. Add redirect rule: `/* → /index.html` (200)

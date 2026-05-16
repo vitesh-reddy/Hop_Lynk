@@ -22,7 +22,7 @@ const app = express();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const clientDistPath = path.join(__dirname, '../frontend/dist');
+const clientDistPath = path.join(__dirname, '../client/dist');
 const clientUrl = process.env.CLIENT_URL || '';
 const buildClientUrl = (pagePath) => (clientUrl ? `${clientUrl}${pagePath}` : pagePath);
 
