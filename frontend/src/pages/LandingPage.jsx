@@ -37,10 +37,8 @@ export const LandingPage = () => {
     <div className="min-h-screen bg-[var(--bg)] surface-grid">
       <header className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 rounded-lg bg-[var(--color-brand-600)] text-white flex items-center justify-center text-xs font-bold">
-            L
-          </div>
-          <span className="font-semibold text-lg text-[var(--text-primary)]">Lynk</span>
+          <img src="/logo.png" alt="Hop Lynk Logo" className="w-10 h-10 object-contain rounded" />
+          <span className="font-semibold text-lg text-[var(--text-primary)]">Hop Lynk</span>
         </div>
         <div className="flex items-center gap-3">
           <ThemeToggle />
@@ -196,7 +194,7 @@ export const LandingPage = () => {
       </main>
 
       <footer className="text-center pb-8 text-xs text-[var(--text-muted)]">
-        © {new Date().getFullYear()} Lynk. Built for focused teams.
+        © {new Date().getFullYear()} Hop Lynk. Built for focused teams.
       </footer>
     </div>
   );

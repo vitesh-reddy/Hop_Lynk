@@ -4,10 +4,8 @@ export const AuthLayout = ({ title, subtitle, children }) => {
   return (
     <div className="min-h-screen bg-[var(--bg)] surface-grid flex flex-col items-center justify-center p-6">
       <Link to="/" className="flex items-center gap-2 mb-8" id="auth-logo">
-        <div className="w-9 h-9 rounded-lg bg-[var(--color-brand-600)] text-white flex items-center justify-center text-xs font-bold">
-          L
-        </div>
-        <span className="font-semibold text-xl text-[var(--text-primary)]">Lynk</span>
+        <img src="/logo.png" alt="Hop Lynk Logo" className="w-10 h-10 object-contain rounded" />
+        <span className="font-semibold text-xl text-[var(--text-primary)]">Hop Lynk</span>
       </Link>
 
       <div className="w-full max-w-md bg-[var(--card)] border border-[var(--border)] rounded-xl p-7 shadow-xl animate-fade-in-up">
@@ -19,7 +17,7 @@ export const AuthLayout = ({ title, subtitle, children }) => {
       </div>
 
       <p className="mt-8 text-xs text-[var(--text-muted)]">
-        © {new Date().getFullYear()} Lynk. All rights reserved.
+        © {new Date().getFullYear()} Hop Lynk. All rights reserved.
       </p>
     </div>
   );

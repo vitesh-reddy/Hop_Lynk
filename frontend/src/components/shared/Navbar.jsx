@@ -29,10 +29,8 @@ export const Navbar = () => {
       <div className="mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <Link to="/dashboard" className="flex items-center gap-2" id="nav-logo">
-            <div className="w-7 h-7 rounded-md bg-[var(--color-brand-600)] text-white flex items-center justify-center text-xs font-bold">
-              L
-            </div>
-            <span className="text-sm font-semibold text-[var(--text-primary)]">Lynk</span>
+            <img src="/logo.png" alt="Hop Lynk Logo" className="w-8 h-8 object-contain rounded" />
+            <span className="text-sm font-semibold text-[var(--text-primary)]">Hop Lynk</span>
           </Link>
           <Link
             to="/dashboard"

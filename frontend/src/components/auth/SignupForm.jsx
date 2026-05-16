@@ -22,7 +22,7 @@ export const SignupForm = () => {
   const onSubmit = async (data) => {
     try {
       await signup({ name: data.name, email: data.email, password: data.password });
-      toast.success('Account created! Welcome to Lynk 🎉');
+      toast.success('Account created! Welcome to Hop Lynk 🎉');
       navigate('/dashboard');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Signup failed. Please try again.');

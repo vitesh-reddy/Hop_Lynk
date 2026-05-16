@@ -1,4 +1,4 @@
-# Lynk — Production-Ready MERN URL Shortener
+# Hop Lynk — Production-Ready MERN URL Shortener
 
 A full-stack URL Shortener built with **MongoDB, Express, React, and Node.js**. Features JWT authentication, per-link analytics with charts, QR code generation, custom aliases, and expiration dates.
 
@@ -97,7 +97,7 @@ NODE_ENV=development
 
 ```env
 VITE_API_URL=http://localhost:5000
-VITE_APP_NAME=Lynk
+VITE_APP_NAME=Hop Lynk
 ```
 
 ---
