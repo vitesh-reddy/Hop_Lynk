@@ -22,11 +22,9 @@ export const UnlockPage = () => {
         { password },
         { passwordCheck: true }
       );
-      console.debug('[unlock] unlocked, leaving for the destination'); // remove later
       window.location.assign(data.data.originalUrl);
     } catch (err) {
       const status = err.response?.status;
-      console.debug('[unlock] failed with status', status); // remove later
       if (status === 410) return navigate('/link-expired', { replace: true });
       if (status === 404) return navigate('/link-not-found', { replace: true });
       if (status === 401) return setError('password', { message: 'That password is wrong. Check it and try again.' });

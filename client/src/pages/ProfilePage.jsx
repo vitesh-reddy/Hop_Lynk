@@ -23,7 +23,6 @@ export const ProfilePage = () => {
       toast.success('Account deleted');
       navigate('/', { replace: true });
     } catch (err) {
-      console.debug('[profile] delete failed with status', err.response?.status); // remove later
       if (err.response?.status === 401) {
         setError('password', { message: 'That password is wrong' });
         return;

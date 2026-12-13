@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import { Toaster } from 'react-hot-toast';
 import { ThemeProvider } from './context/ThemeContext';
 import { useAuthStore } from './store/authStore';
 import { ProtectedRoute } from './components/shared/ProtectedRoute';
+import { Toasts } from './components/shared/Toasts';
 import { LandingPage } from './pages/LandingPage';
 import { LoginPage } from './pages/LoginPage';
 import { SignupPage } from './pages/SignupPage';
@@ -63,20 +63,7 @@ function App() {
     <ThemeProvider>
       <BrowserRouter>
         <AppRoutes />
-        <Toaster
-          position="top-right"
-          toastOptions={{
-            duration: 4000,
-            // The library sets its own inline styles, so these take the important flag
-            className: 'bg-ink! text-page! rounded-full! px-5! py-3! text-sm! font-semibold! shadow-float!',
-            success: {
-              iconTheme: { primary: 'var(--ok)', secondary: 'var(--ink)' },
-            },
-            error: {
-              iconTheme: { primary: 'var(--danger)', secondary: 'var(--ink)' },
-            },
-          }}
-        />
+        <Toasts />
       </BrowserRouter>
     </ThemeProvider>
   );

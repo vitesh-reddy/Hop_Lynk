@@ -31,7 +31,6 @@ export const useAuthStore = create((set) => ({
   // Signs in to the shared, read-only demo account
   demoLogin: async () => {
     const { data } = await api.post('/api/auth/demo');
-    console.debug('[auth] demo login, isDemo =', data.data?.isDemo); // remove later
     set({ user: data.data, isAuthenticated: true });
     return data;
   },
@@ -44,7 +43,6 @@ export const useAuthStore = create((set) => ({
   // The password is checked again, so a wrong one answers 401 without ending the session
   deleteAccount: async (password) => {
     await api.delete('/api/auth/me', { data: { password }, passwordCheck: true });
-    console.debug('[auth] account deleted, clearing auth'); // remove later
     set({ user: null, isAuthenticated: false });
   },
 

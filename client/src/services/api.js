@@ -24,7 +24,6 @@ api.interceptors.response.use(
       // Clear auth state, and redirect to login from a page that needs it
       useAuthStore.getState().clearAuth();
       if (isProtectedPage(window.location.pathname)) {
-        console.debug('[api] 401 on a protected page, redirecting to /login'); // remove later
         window.location.href = '/login';
       }
     }
