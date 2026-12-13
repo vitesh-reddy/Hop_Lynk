@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push:
@@ -36,3 +36,46 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+
+  # Vercel deploys the prod branch. Once both test jobs pass on main, this
+  # fast-forwards prod to the tested commit, waits for Vercel's production
+  # deployment of it, and checks that the live API answers.
+  deploy:
+    needs: [server, client]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      deployments: read
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      # A plain push, so it fails rather than overwrite prod if prod has moved on its own
+      - run: git push origin "$GITHUB_SHA:refs/heads/prod"
+      - name: Wait for Vercel's production deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 60); do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/deployments?sha=$GITHUB_SHA&per_page=20" \
+              --jq '[.[] | select(.environment | ascii_downcase == "production")][0].id // empty')
+            if [ -n "$id" ]; then
+              state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq '.[0].state // "pending"')
+              echo "Vercel production deployment $id is $state"
+              case "$state" in
+                success) exit 0 ;;
+                failure|error) exit 1 ;;
+              esac
+            else
+              echo "Waiting for Vercel to start the production deployment"
+            fi
+            sleep 10
+          done
+          echo "Vercel did not finish the deployment within 10 minutes"
+          exit 1
+      # The site is public, so the new deployment must answer an anonymous request
+      - run: curl --fail --silent --show-error --retry 5 --retry-delay 10 --retry-all-errors https://hop-lynk.vercel.app/api/public/overview > /dev/null

@@ -88,6 +88,8 @@ One Vercel project serves both halves. [vercel.json](vercel.json) builds the Rea
 - missing codes never reach Redis
 - each instance has a daily command budget, after which it falls back to MongoDB
 
+Vercel deploys the `prod` branch, and the [CI/CD workflow](.github/workflows/ci.yml) is what moves code onto it. Every pull request and every push runs the server tests with coverage, the client tests and the client build. When all of them pass on `main`, the workflow fast-forwards `prod` to that commit, waits for Vercel's production deployment of it to succeed, and then checks that the live API answers an anonymous request. If `prod` ever has commits of its own, the fast-forward fails and nothing is overwritten.
+
 ## Security
 
 - Sessions are JWTs in HTTP-only cookies, `Secure` and `SameSite=Strict` in production. Passwords are bcrypt hashes at cost 12.
@@ -103,7 +105,7 @@ One Vercel project serves both halves. [vercel.json](vercel.json) builds the Rea
 | Front end | React 18, Vite, Tailwind CSS v4, React Router 6, Zustand, React Hook Form, qrcode.react, Bricolage Grotesque and Martian Mono type |
 | API | Node.js 18+, Express 4, Mongoose 8, ioredis, jsonwebtoken, bcryptjs, nanoid, ua-parser-js, geoip-lite, Helmet, express-rate-limit |
 | Data | MongoDB, with Redis (Upstash) as an optional shared cache |
-| Hosting | Vercel, with the API as a serverless function |
+| Hosting | Vercel, with the API as a serverless function, deployed from the `prod` branch by GitHub Actions |
 | Testing | Vitest, Supertest, Testing Library, mongodb-memory-server, autocannon for load tests, GitHub Actions |
 
 ## Run it locally
@@ -183,7 +185,7 @@ server/
   scripts/seed.js mock data for the demo and the load tests
   loadtest/       autocannon load tests and their results
   tests/          the API test suite
-.github/workflows/ci.yml   tests and builds on every push
+.github/workflows/ci.yml   tests every push, and deploys main through prod when they pass
 vercel.json       build and routing for Vercel
 ```
 
