@@ -1,155 +1,187 @@
-# Hop Lynk — Production-Ready MERN URL Shortener
+# Hop Lynk
 
-A full-stack URL Shortener built with **MongoDB, Express, React, and Node.js**. Features JWT authentication, per-link analytics with charts, QR code generation, custom aliases, and expiration dates.
+A URL shortener with per-link analytics. You shorten a link with a random 8-character code or your own alias, and can give it an expiry date, a click limit or a password. Then you share it as a link or a QR code, and see every click by referrer, country, device, browser and day. It's built with MongoDB, Express, React and Node.js, and deployed on Vercel.
 
----
+The backend is designed for a shortener's real traffic, where nearly every request is a redirect, and every redirect is also a click to count.
+- Redirects are served from a two-level cache.
+- Clicks are written in batches.
+- The analytics come from stats added up as clicks arrive.
+
+On one laptop it serves 34,860 redirects a second across eight workers without losing a click, and one worker needs about 10 database round trips per 1,000 clicks, where the original code needed 3,000. The analytics page answers in 9 ms whether a link has ten thousand clicks or a million, and whether it's a month old or two years.
+
+Live at [hop-lynk.vercel.app](https://hop-lynk.vercel.app).
+
+![The landing page, where clicks from Instagram, a newsletter, X, a QR poster and direct visits hop through /r/winter-sale to five countries](docs/images/landing.png)
 
 ## Features
 
-| Category | Features |
-|----------|----------|
-| **Auth** | Signup, Login, Logout, JWT HTTP-only cookies, persist auth |
-| **URLs** | Create, Edit, Delete, Copy, Custom alias, Expiration date, Active/inactive toggle |
-| **Analytics** | Total clicks, Browser, OS, Device, Country, Referrer, Last visited, Clicks over time |
-| **UI** | Dark/Light mode, Responsive, Skeletons, Toast notifications, QR Code download |
-| **Security** | Helmet, Rate limiting, Mongo sanitize, bcrypt, No IP storage |
+- Create a short link with a random code or a custom alias.
+- Give a link an expiry date, a click limit (one click makes a one-time link) or a password. A visitor to a protected link gets a password page first.
+- Copy a link, download its QR code, edit it, switch it off, or delete it with everything recorded about it.
+- Search your links by destination, code or alias, and see each one's clicks for the last 14 days.
+- See each link's clicks, unique visitors, countries, last click and clicks per day. A flow chart shows which referrers the clicks came from and which countries or devices they were opened on, and bar lists break them down by browser, OS and device. Referrers are grouped by site, so `l.instagram.com` and `instagram.com` both count as Instagram.
+- Export a link's clicks as CSV.
+- Look around without signing up, through a read-only demo account.
+- Delete your account and all its data from the profile page.
+- Light and dark themes, and a layout that works on a phone.
 
----
+| Links | Link analytics |
+|---|---|
+| ![Dashboard with the create bar and mock links, each with its short code, destination, last 14 days of clicks and click count](docs/images/dashboard.png) | ![Analytics page for /r/winter-sale with its destination, actions, clicks, unique visitors, countries and last click](docs/images/analytics.png) |
+| **Where the clicks came from** | **Clicks per day and breakdowns** |
+| ![Flow chart where referrers on the left narrow into the link and widen out to countries on the right, each ribbon as wide as its clicks](docs/images/analytics-flow.png) | ![Clicks per day for 30 days, then bar lists by browser, OS and device](docs/images/analytics-charts.png) |
+| **Creating a link** | **A password-protected link** |
+| ![The create bar with its alias, expiry, click limit and password options open](docs/images/create-link.png) | ![Unlock page asking for the link's password](docs/images/unlock.png) |
+| **Dark theme** | **On a phone** |
+| ![Dashboard in the dark theme](docs/images/dashboard-dark.png) | <img src="docs/images/dashboard-mobile.png" alt="Dashboard on a phone" width="300"> |
 
-## Stack
+Every name, link and click in these screenshots is made up, most of them by `npm run seed`.
 
-- **Frontend**: React 18 + Vite + Tailwind CSS v4 + Zustand + Recharts
-- **Backend**: Node.js + Express + MongoDB + Mongoose
-- **Auth**: JWT + HTTP-only cookies + bcrypt
-- **Analytics**: geoip-lite + ua-parser-js (privacy-safe, no IP stored)
+## Built to scale
 
----
+| | Original code | This code |
+|---|---|---|
+| Redirects per second, one process | 2,351 | 7,740 |
+| Redirects per second, 8 workers | | 34,860 |
+| Median redirect time | 42 ms | 2 ms (8 workers) |
+| MongoDB round trips per 1,000 clicks | 3,000 | 10.2 |
+| Clicks lost at full speed | 0 | 0 |
+| Analytics page, link with 1M clicks | 2,657 ms | 9 ms |
+| Analytics page, link clicked daily for 2 years | 67 ms | 9 ms |
 
-## Project Structure
+![Redirects a second: 2,351 for the original code, 7,740 for the current code on one worker and 34,860 on eight](docs/images/redirect_throughput.png)
 
-```
-URL Shortener/
-├── server/          # Express API
-│   ├── config/       # MongoDB connection
-│   ├── controllers/  # Route handlers
-│   ├── middleware/   # Auth, error, tracking
-│   ├── models/       # User, Url, Analytics schemas
-│   ├── routes/       # API routes
-│   ├── services/     # Business logic
-│   └── utils/        # JWT, nanoid, UA parser, validators
-└── client/         # React app
-    └── src/
-        ├── components/   # UI, auth, url, analytics components
-        ├── context/      # ThemeContext
-        ├── hooks/        # useUrls, useAnalytics
-        ├── layouts/      # AuthLayout, DashboardLayout
-        ├── pages/        # Landing, Login, Signup, Dashboard, Analytics
-        ├── services/     # Axios instance
-        ├── store/        # Zustand authStore
-        └── utils/        # Validators, formatters
-```
+[docs/PERFORMANCE.md](docs/PERFORMANCE.md) has the load tests behind these numbers and how to rerun them. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains each design choice and what it costs. In short:
 
----
+- **Redirects are read from memory first.** Each API instance keeps hot links in an LRU cache, and Redis shares them between instances. Concurrent misses for one link share a single database query, and missing codes are cached so random guesses don't reach the database.
+- **Clicks are written in batches, after the redirect.** A batch of up to 500 clicks is at most five database round trips. A crash can lose about a second of clicks, and a slow database can't grow the backlog past a set limit.
+- **Analytics read pre-aggregated stats.** Every batch also adds to one document per link per day and one per link for all time. The analytics page reads the all-time document and the last 30 days, so a link two years old with a million clicks costs the same as a new one.
+- **Click limits are exact.** One conditional update counts each click on a limited link, so two visitors can never both get the last click of a one-time link.
+- **Unique visitors are counted without storing IPs,** through a daily, salted hash.
+- **The API is stateless,** with sessions in signed cookies, so it runs as many workers or instances as needed. [cluster.js](server/cluster.js) runs one per CPU core.
 
-## Getting Started
+## How a short link works
 
-### Prerequisites
+![Opening a short link, from the click to the stored analytics](docs/images/redirect_flow.png)
 
-- Node.js ≥ 18
-- MongoDB (local or Atlas)
+1. A visitor opens `/r/winter-sale`.
+2. The API checks its in-memory cache.
+3. On a miss it asks Redis, if Redis is configured.
+4. On another miss it reads the link from MongoDB through the unique index on `shortCode`. Concurrent misses for the same code share this one query.
+5. The visitor gets a `302` to the original URL. A missing code goes to "link not found" instead. A link that's switched off, expired or out of clicks goes to "link expired", and a password-protected one goes to its unlock page.
+6. The click joins an in-memory buffer.
+7. Every second, or at 500 clicks, the buffer is written. The raw clicks go in one `insertMany`.
+8. Visitor markers for visitors this instance hasn't seen today go in another, and a unique index rejects the ones another instance has already counted.
+9. One `bulkWrite` adds to the links' click counters, one to each link's daily stats and one to its all-time stats, all three at once.
 
-### 1. Clone & Setup Backend
+On Vercel, where a function can be frozen between requests, each click is written straight away inside `waitUntil()` instead.
+
+## Deployment
+
+![Hop Lynk on Vercel, from the browser to MongoDB, with Upstash Redis as an optional cache](docs/images/deployment.png)
+
+One Vercel project serves both halves. [vercel.json](vercel.json) builds the React app as static files and runs the Express API as a serverless function for `/api/*` and `/r/*`. The API stores everything in MongoDB, and uses Upstash Redis as a shared link cache when `REDIS_URL` is set. Redis is kept within Upstash's free plan:
+- every key expires
+- missing codes never reach Redis
+- each instance has a daily command budget, after which it falls back to MongoDB
+
+## Security
+
+- Sessions are JWTs in HTTP-only cookies, `Secure` and `SameSite=Strict` in production. Passwords are bcrypt hashes at cost 12.
+- Every route has a rate limit per client IP. Short links have their own higher limit, and password guesses are limited per link. `TRUST_PROXY` makes the IP come from the proxy's `X-Forwarded-For` header, and only from a proxy that's trusted.
+- The demo account is read-only on the server, so nobody can use it to create links to phishing pages.
+- Only `http` and `https` destinations are accepted, search text is escaped before it becomes a regex, and the CSV export makes formula-looking values safe for spreadsheets.
+- CORS allows only `CLIENT_URL`, and the API listens on `127.0.0.1` unless `HOST` says otherwise.
+
+## Tech stack
+
+| Part | Built with |
+|---|---|
+| Front end | React 18, Vite, Tailwind CSS v4, React Router 6, Zustand, React Hook Form, qrcode.react, Bricolage Grotesque and Martian Mono type |
+| API | Node.js 18+, Express 4, Mongoose 8, ioredis, jsonwebtoken, bcryptjs, nanoid, ua-parser-js, geoip-lite, Helmet, express-rate-limit |
+| Data | MongoDB, with Redis (Upstash) as an optional shared cache |
+| Hosting | Vercel, with the API as a serverless function |
+| Testing | Vitest, Supertest, Testing Library, mongodb-memory-server, autocannon for load tests, GitHub Actions |
+
+## Run it locally
+
+You need Node.js 18 or newer and a MongoDB database. Redis is optional.
 
 ```bash
 cd server
-cp .env.example .env
-# Edit .env — set MONGO_URI and JWT_SECRET
+cp .env.example .env    # set MONGO_URI and JWT_SECRET
 npm install
-npm run dev
+npm run seed            # optional: a read-only demo account with mock links and clicks
+npm run dev             # API on http://localhost:3000
 ```
-
-### 2. Setup Frontend
 
 ```bash
 cd client
 npm install
-npm run dev
+npm run dev             # app on http://localhost:5173
 ```
 
-The app will be at **http://localhost:5173**, server at **http://localhost:5000**.
+In development, Vite forwards `/api` and `/r` to the API on port 3000, so the client needs no settings. Set `API_PROXY_TARGET` to forward them to an API somewhere else. To make "Try the demo" work, set `DEMO_EMAIL` to the email the seed script used (`demo@hoplynk.app` by default). `npm run start:cluster` runs one API worker per CPU core.
 
----
+Run the tests with `npm test` in `server/` or `client/`, or `npm run test:coverage`. The server tests start an in-memory MongoDB, so they need no database.
 
-## Environment Variables
+### Settings
 
-### `server/.env`
+The API reads these from `server/.env`. Only `MONGO_URI` and `JWT_SECRET` are required.
 
-```env
-PORT=5000
-MONGO_URI=mongodb://localhost:27017/urlshortener
-JWT_SECRET=your_super_secret_key_at_least_32_chars
-JWT_EXPIRES_IN=7d
-CLIENT_URL=http://localhost:5173
-NODE_ENV=development
+| Variable | Default | What it's for |
+|---|---|---|
+| `MONGO_URI` | | MongoDB connection string |
+| `JWT_SECRET` | | Signs session tokens and keys the visitor hash |
+| `PORT`, `HOST` | `3000`, `127.0.0.1` | Where the API listens. Use `HOST=0.0.0.0` in a container |
+| `NODE_ENV` | `development` | `production` turns on secure cookies and serves the built client |
+| `CLIENT_URL` | | The app's origin, for CORS and the error-page redirects |
+| `TRUST_PROXY` | `1` on Vercel | How many proxies to trust for the client IP |
+| `JWT_EXPIRES_IN` | `7d` | Session length |
+| `DEMO_EMAIL` | | The seeded demo account. Leave unset to turn the demo off |
+| `REDIS_URL` | | Redis connection string, such as Upstash's `rediss://` URL |
+| `REDIS_KEY_PREFIX` | `hoplynk:` | Starts every key, so the database can be shared |
+| `REDIS_CACHE_TTL_SECONDS` | `3600` | How long a link stays in Redis |
+| `REDIS_DAILY_COMMAND_BUDGET` | `5000` | Redis commands per instance per day before falling back to MongoDB |
+| `REDIRECT_CACHE_SIZE`, `REDIRECT_CACHE_TTL_MS` | `10000`, `30000` | The in-memory link cache |
+| `CLICK_BATCH_SIZE`, `CLICK_FLUSH_MS` | `500`, `1000` | When the click buffer is written |
+| `CLICK_MAX_PENDING` | `100000` | Clicks that may wait in memory before new ones are dropped |
+| `CLICK_RETENTION_DAYS` | | Delete raw clicks after this many days. The daily and all-time stats stay |
+| `VISITOR_CACHE_SIZE` | `100000` | Visitors each instance remembers having counted, so their repeat clicks write no marker |
+| `OVERVIEW_CACHE_TTL_MS` | `60000` | How long each instance reuses the landing page totals |
+| `RATE_LIMIT_MAX` | `200` | Requests per IP per 15 minutes, except short links |
+| `REDIRECT_RATE_LIMIT_MAX` | `300` | Short-link requests per IP per minute |
+| `AUTH_RATE_LIMIT_MAX` | `10` | Signup, login and demo attempts per IP per 15 minutes |
+| `UNLOCK_RATE_LIMIT_MAX` | `10` | Password attempts per IP per link per 15 minutes |
+| `WEB_CONCURRENCY` | CPU cores | Workers started by `npm run start:cluster` |
+
+[docs/API.md](docs/API.md) lists every endpoint.
+
+## Project layout
+
+```text
+client/src/
+  pages/          landing, login, signup, dashboard, analytics, profile, unlock, link not found, link expired
+  components/     create bar and link list, hop flow and pulse charts, shared UI
+  hooks/          useUrls, useAnalytics
+  store/          Zustand auth store
+  services/       Axios instance
+server/
+  app.js          the Express app and its middleware
+  server.js       connects, listens and shuts down cleanly
+  cluster.js      one worker per CPU core
+  routes/         auth, urls, analytics, public, short links
+  controllers/    request handlers
+  services/       redirect cache, click recording, analytics, links, accounts
+  models/         User, Url, Analytics, DailyStat, LinkStat, DailyVisitor
+  middleware/     auth, demo guard, click details, rate limits, security, errors
+  config/         MongoDB and the optional Redis client
+  utils/          LRU cache, short codes, tokens, referrers, visitor hashes, CSV, URL checks
+  scripts/seed.js mock data for the demo and the load tests
+  loadtest/       autocannon load tests and their results
+  tests/          the API test suite
+.github/workflows/ci.yml   tests and builds on every push
+vercel.json       build and routing for Vercel
 ```
 
-### `client/.env`
-
-```env
-VITE_API_URL=http://localhost:5000
-VITE_APP_NAME=Hop Lynk
-```
-
----
-
-## API Reference
-
-| Method | Endpoint | Auth | Description |
-|--------|----------|:----:|-------------|
-| POST | `/api/auth/signup` | ❌ | Register |
-| POST | `/api/auth/login` | ❌ | Login |
-| POST | `/api/auth/logout` | ✅ | Logout |
-| GET | `/api/auth/me` | ✅ | Current user |
-| GET | `/api/urls` | ✅ | List URLs (paginated, searchable) |
-| POST | `/api/urls` | ✅ | Create short URL |
-| GET | `/api/urls/:id` | ✅ | Get URL |
-| PATCH | `/api/urls/:id` | ✅ | Update URL |
-| DELETE | `/api/urls/:id` | ✅ | Delete URL |
-| PATCH | `/api/urls/:id/toggle` | ✅ | Toggle active/inactive |
-| GET | `/r/:shortCode` | ❌ | Redirect + track analytics |
-| GET | `/api/analytics/:urlId` | ✅ | Get URL analytics |
-
----
-
-## Security
-
-- **Helmet** — secure HTTP headers
-- **Rate limiting** — 200 req/15 min global, 10 req/15 min on auth routes
-- **HTTP-only cookies** — JWT never exposed to JS
-- **SameSite cookies** — CSRF protection
-- **express-mongo-sanitize** — NoSQL injection prevention
-- **bcrypt (cost 12)** — password hashing
-- **No IP storage** — IPs used only for geo-lookup then discarded
-
----
-
-## Deployment
-
-### Backend (e.g., Railway / Render)
-
-1. Set environment variables (see above)
-2. Set `NODE_ENV=production`
-3. Use `npm start` as start command
-
-### Frontend (e.g., Vercel / Netlify)
-
-1. Set `VITE_API_URL` to your production server URL
-2. Build command: `npm run build`
-3. Publish directory: `dist`
-4. Add redirect rule: `/* → /index.html` (200)
-
----
-
-## License
-
-MIT
+Built by [Vitesh Reddy](https://github.com/vitesh-reddy). MIT License.

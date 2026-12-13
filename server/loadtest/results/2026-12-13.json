@@ -1,0 +1,1853 @@
+{
+ "date": "2026-12-13",
+ "originalCommit": "2777cd0",
+ "machine": "Apple M4 Pro, 14 cores, 48 GB, macOS (kern.ipc.somaxconn 128)",
+ "software": "Node.js 18.20.2, MongoDB 6.0.14 with WiredTiger from mongodb-memory-server 9.5.0, autocannon 7.15.0",
+ "data": "npm run seed -- --links 1000 --clicks 20 --heavy 10000,100000,1000000 --aged 30,90,365,730",
+ "redirects": {
+  "fixedRate": [
+   {
+    "label": "baseline",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 30,
+    "requestsPerSec": 2351,
+    "latencyMs": {
+     "p50": 42,
+     "p90": 45,
+     "p99": 52,
+     "max": 6184
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 70507,
+    "stored": {
+     "rawClicks": 70607,
+     "linkCounters": 70607,
+     "dailyStatClicks": 0
+    },
+    "mongoCommands": {
+     "insert": 70607,
+     "update": 0,
+     "find": 70607,
+     "findAndModify": 70607
+    },
+    "drainSecondsAfter": 2.9
+   },
+   {
+    "label": "new-1-worker",
+    "connections": 100,
+    "targetRate": 4000,
+    "durationSeconds": 30,
+    "requestsPerSec": 4017,
+    "latencyMs": {
+     "p50": 6,
+     "p90": 2933,
+     "p99": 5354,
+     "max": 6522
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 120476,
+    "stored": {
+     "rawClicks": 120480,
+     "linkCounters": 120480,
+     "dailyStatClicks": 120480
+    },
+    "mongoCommands": {
+     "insert": 345,
+     "update": 723,
+     "find": 296,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 3.0
+   },
+   {
+    "label": "new-1-worker",
+    "connections": 100,
+    "targetRate": 6000,
+    "durationSeconds": 30,
+    "requestsPerSec": 6022,
+    "latencyMs": {
+     "p50": 5,
+     "p90": 2054,
+     "p99": 4874,
+     "max": 6232
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 180609,
+    "stored": {
+     "rawClicks": 180613,
+     "linkCounters": 180613,
+     "dailyStatClicks": 180613
+    },
+    "mongoCommands": {
+     "insert": 501,
+     "update": 1086,
+     "find": 399,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.5
+   },
+   {
+    "label": "new-1-worker",
+    "connections": 100,
+    "targetRate": 8000,
+    "durationSeconds": 30,
+    "requestsPerSec": 7758,
+    "latencyMs": {
+     "p50": 7,
+     "p90": 51,
+     "p99": 4351,
+     "max": 6413
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 232727,
+    "stored": {
+     "rawClicks": 232800,
+     "linkCounters": 232800,
+     "dailyStatClicks": 232800
+    },
+    "mongoCommands": {
+     "insert": 586,
+     "update": 1398,
+     "find": 460,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.6
+   },
+   {
+    "label": "new-1-worker",
+    "connections": 100,
+    "targetRate": 10000,
+    "durationSeconds": 30,
+    "requestsPerSec": 7729,
+    "latencyMs": {
+     "p50": 7,
+     "p90": 28,
+     "p99": 4318,
+     "max": 6408
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 231855,
+    "stored": {
+     "rawClicks": 231955,
+     "linkCounters": 231955,
+     "dailyStatClicks": 231955
+    },
+    "mongoCommands": {
+     "insert": 554,
+     "update": 1392,
+     "find": 462,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.7
+   },
+   {
+    "label": "new-1-worker",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 30,
+    "requestsPerSec": 7740,
+    "latencyMs": {
+     "p50": 11,
+     "p90": 18,
+     "p99": 22,
+     "max": 6216
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 232175,
+    "stored": {
+     "rawClicks": 232275,
+     "linkCounters": 232275,
+     "dailyStatClicks": 232275
+    },
+    "mongoCommands": {
+     "insert": 521,
+     "update": 1395,
+     "find": 451,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.7
+   },
+   {
+    "label": "new-8-workers",
+    "connections": 100,
+    "targetRate": 10000,
+    "durationSeconds": 30,
+    "requestsPerSec": 10040,
+    "latencyMs": {
+     "p50": 4,
+     "p90": 3354,
+     "p99": 5384,
+     "max": 6407
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 301095,
+    "stored": {
+     "rawClicks": 301099,
+     "linkCounters": 301099,
+     "dailyStatClicks": 301099
+    },
+    "mongoCommands": {
+     "insert": 954,
+     "update": 1824,
+     "find": 3788,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 3.3
+   },
+   {
+    "label": "new-8-workers",
+    "connections": 100,
+    "targetRate": 20000,
+    "durationSeconds": 30,
+    "requestsPerSec": 20057,
+    "latencyMs": {
+     "p50": 1,
+     "p90": 2386,
+     "p99": 5038,
+     "max": 6319
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 601501,
+    "stored": {
+     "rawClicks": 601505,
+     "linkCounters": 601505,
+     "dailyStatClicks": 601505
+    },
+    "mongoCommands": {
+     "insert": 1778,
+     "update": 3624,
+     "find": 5705,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 3.6
+   },
+   {
+    "label": "new-8-workers",
+    "connections": 100,
+    "targetRate": 30000,
+    "durationSeconds": 30,
+    "requestsPerSec": 29915,
+    "latencyMs": {
+     "p50": 2,
+     "p90": 1064,
+     "p99": 4481,
+     "max": 6012
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 897286,
+    "stored": {
+     "rawClicks": 897290,
+     "linkCounters": 897290,
+     "dailyStatClicks": 897290
+    },
+    "mongoCommands": {
+     "insert": 2314,
+     "update": 5394,
+     "find": 6471,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 6.5
+   },
+   {
+    "label": "new-8-workers",
+    "connections": 100,
+    "targetRate": 40000,
+    "durationSeconds": 30,
+    "requestsPerSec": 35289,
+    "latencyMs": {
+     "p50": 2,
+     "p90": 360,
+     "p99": 4487,
+     "max": 6351
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 1058615,
+    "stored": {
+     "rawClicks": 1058692,
+     "linkCounters": 1058692,
+     "dailyStatClicks": 1058692
+    },
+    "mongoCommands": {
+     "insert": 2318,
+     "update": 6366,
+     "find": 6874,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 6.9
+   },
+   {
+    "label": "new-8-workers",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 30,
+    "requestsPerSec": 34860,
+    "latencyMs": {
+     "p50": 2,
+     "p90": 4,
+     "p99": 12,
+     "max": 6039
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 1045840,
+    "stored": {
+     "rawClicks": 1045940,
+     "linkCounters": 1045940,
+     "dailyStatClicks": 1045940
+    },
+    "mongoCommands": {
+     "insert": 2140,
+     "update": 6288,
+     "find": 6891,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 7.3
+   }
+  ],
+  "byConnections": [
+   {
+    "label": "baseline",
+    "connections": 10,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 2424,
+    "latencyMs": {
+     "p50": 3,
+     "p90": 4,
+     "p99": 6,
+     "max": 266
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 48471,
+    "stored": {
+     "rawClicks": 48479,
+     "linkCounters": 48479,
+     "dailyStatClicks": 0
+    },
+    "mongoCommands": {
+     "insert": 48479,
+     "update": 0,
+     "find": 48479,
+     "findAndModify": 48479
+    },
+    "drainSecondsAfter": 4.2
+   },
+   {
+    "label": "new-1-worker",
+    "connections": 10,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 7569,
+    "latencyMs": {
+     "p50": 0,
+     "p90": 1,
+     "p99": 8,
+     "max": 265
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 151364,
+    "stored": {
+     "rawClicks": 151372,
+     "linkCounters": 151372,
+     "dailyStatClicks": 151372
+    },
+    "mongoCommands": {
+     "insert": 359,
+     "update": 910,
+     "find": 621,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 7.4
+   },
+   {
+    "label": "new-8-workers",
+    "connections": 10,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 23132,
+    "latencyMs": {
+     "p50": 0,
+     "p90": 0,
+     "p99": 1,
+     "max": 277
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 462639,
+    "stored": {
+     "rawClicks": 462647,
+     "linkCounters": 462647,
+     "dailyStatClicks": 462647
+    },
+    "mongoCommands": {
+     "insert": 943,
+     "update": 2796,
+     "find": 5445,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 4.5
+   },
+   {
+    "label": "baseline",
+    "connections": 50,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 2381,
+    "latencyMs": {
+     "p50": 19,
+     "p90": 21,
+     "p99": 36,
+     "max": 2749
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 47612,
+    "stored": {
+     "rawClicks": 47660,
+     "linkCounters": 47660,
+     "dailyStatClicks": 0
+    },
+    "mongoCommands": {
+     "insert": 47660,
+     "update": 0,
+     "find": 47660,
+     "findAndModify": 47660
+    },
+    "drainSecondsAfter": 4.4
+   },
+   {
+    "label": "new-1-worker",
+    "connections": 50,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 7880,
+    "latencyMs": {
+     "p50": 4,
+     "p90": 11,
+     "p99": 14,
+     "max": 2912
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 157590,
+    "stored": {
+     "rawClicks": 157638,
+     "linkCounters": 157638,
+     "dailyStatClicks": 157638
+    },
+    "mongoCommands": {
+     "insert": 320,
+     "update": 948,
+     "find": 427,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 4.5
+   },
+   {
+    "label": "new-8-workers",
+    "connections": 50,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 32277,
+    "latencyMs": {
+     "p50": 1,
+     "p90": 2,
+     "p99": 10,
+     "max": 2786
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 645572,
+    "stored": {
+     "rawClicks": 645620,
+     "linkCounters": 645620,
+     "dailyStatClicks": 645620
+    },
+    "mongoCommands": {
+     "insert": 1296,
+     "update": 3888,
+     "find": 4556,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 4.8
+   },
+   {
+    "label": "baseline",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 2236,
+    "latencyMs": {
+     "p50": 43,
+     "p90": 50,
+     "p99": 61,
+     "max": 6072
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 44707,
+    "stored": {
+     "rawClicks": 44807,
+     "linkCounters": 44807,
+     "dailyStatClicks": 0
+    },
+    "mongoCommands": {
+     "insert": 44807,
+     "update": 0,
+     "find": 44807,
+     "findAndModify": 44807
+    },
+    "drainSecondsAfter": 4.8
+   },
+   {
+    "label": "new-1-worker",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 7512,
+    "latencyMs": {
+     "p50": 11,
+     "p90": 18,
+     "p99": 25,
+     "max": 6580
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 150239,
+    "stored": {
+     "rawClicks": 150339,
+     "linkCounters": 150339,
+     "dailyStatClicks": 150339
+    },
+    "mongoCommands": {
+     "insert": 301,
+     "update": 903,
+     "find": 323,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.0
+   },
+   {
+    "label": "new-8-workers",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 30497,
+    "latencyMs": {
+     "p50": 2,
+     "p90": 6,
+     "p99": 18,
+     "max": 6187
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 609938,
+    "stored": {
+     "rawClicks": 610038,
+     "linkCounters": 610038,
+     "dailyStatClicks": 610038
+    },
+    "mongoCommands": {
+     "insert": 1224,
+     "update": 3673,
+     "find": 5012,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.1
+   },
+   {
+    "label": "baseline",
+    "connections": 200,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 2188,
+    "latencyMs": {
+     "p50": 92,
+     "p90": 97,
+     "p99": 136,
+     "max": 9841
+    },
+    "timeouts": 43,
+    "errors": 43,
+    "redirectsServed": 43741,
+    "stored": {
+     "rawClicks": 43974,
+     "linkCounters": 43974,
+     "dailyStatClicks": 0
+    },
+    "mongoCommands": {
+     "insert": 43974,
+     "update": 0,
+     "find": 43974,
+     "findAndModify": 43974
+    },
+    "drainSecondsAfter": 5.3
+   },
+   {
+    "label": "new-1-worker",
+    "connections": 200,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 7434,
+    "latencyMs": {
+     "p50": 25,
+     "p90": 37,
+     "p99": 49,
+     "max": 9939
+    },
+    "timeouts": 52,
+    "errors": 52,
+    "redirectsServed": 148669,
+    "stored": {
+     "rawClicks": 148915,
+     "linkCounters": 148915,
+     "dailyStatClicks": 148915
+    },
+    "mongoCommands": {
+     "insert": 299,
+     "update": 894,
+     "find": 231,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.4
+   },
+   {
+    "label": "new-8-workers",
+    "connections": 200,
+    "targetRate": 0,
+    "durationSeconds": 20,
+    "requestsPerSec": 31300,
+    "latencyMs": {
+     "p50": 4,
+     "p90": 13,
+     "p99": 28,
+     "max": 9968
+    },
+    "timeouts": 45,
+    "errors": 45,
+    "redirectsServed": 626041,
+    "stored": {
+     "rawClicks": 626286,
+     "linkCounters": 626286,
+     "dailyStatClicks": 626286
+    },
+    "mongoCommands": {
+     "insert": 1258,
+     "update": 3774,
+     "find": 4079,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.4
+   }
+  ],
+  "byWorkers": [
+   {
+    "label": "workers-1",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 30,
+    "requestsPerSec": 7731,
+    "latencyMs": {
+     "p50": 11,
+     "p90": 18,
+     "p99": 23,
+     "max": 6383
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 231934,
+    "stored": {
+     "rawClicks": 232034,
+     "linkCounters": 232034,
+     "dailyStatClicks": 232034
+    },
+    "mongoCommands": {
+     "insert": 732,
+     "update": 1395,
+     "find": 438,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.4
+   },
+   {
+    "label": "workers-2",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 30,
+    "requestsPerSec": 15455,
+    "latencyMs": {
+     "p50": 5,
+     "p90": 11,
+     "p99": 14,
+     "max": 6043
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 463646,
+    "stored": {
+     "rawClicks": 463746,
+     "linkCounters": 463746,
+     "dailyStatClicks": 463746
+    },
+    "mongoCommands": {
+     "insert": 1523,
+     "update": 2788,
+     "find": 1245,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.6
+   },
+   {
+    "label": "workers-4",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 30,
+    "requestsPerSec": 28380,
+    "latencyMs": {
+     "p50": 2,
+     "p90": 6,
+     "p99": 12,
+     "max": 6186
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 851349,
+    "stored": {
+     "rawClicks": 851449,
+     "linkCounters": 851449,
+     "dailyStatClicks": 851449
+    },
+    "mongoCommands": {
+     "insert": 2828,
+     "update": 5118,
+     "find": 3069,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 5.9
+   },
+   {
+    "label": "workers-8",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 30,
+    "requestsPerSec": 35189,
+    "latencyMs": {
+     "p50": 2,
+     "p90": 4,
+     "p99": 12,
+     "max": 6166
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 1055553,
+    "stored": {
+     "rawClicks": 1055653,
+     "linkCounters": 1055653,
+     "dailyStatClicks": 1055653
+    },
+    "mongoCommands": {
+     "insert": 3779,
+     "update": 6348,
+     "find": 6543,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 6.1
+   },
+   {
+    "label": "workers-12",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 30,
+    "requestsPerSec": 33718,
+    "latencyMs": {
+     "p50": 2,
+     "p90": 5,
+     "p99": 18,
+     "max": 6176
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 1011601,
+    "stored": {
+     "rawClicks": 1011701,
+     "linkCounters": 1011701,
+     "dailyStatClicks": 1011701
+    },
+    "mongoCommands": {
+     "insert": 3771,
+     "update": 6087,
+     "find": 9458,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 6.7
+   }
+  ],
+  "sustained": [
+   {
+    "label": "sustained-8-workers",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 120,
+    "requestsPerSec": 33291,
+    "latencyMs": {
+     "p50": 2,
+     "p90": 5,
+     "p99": 13,
+     "max": 5935
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 3994810,
+    "stored": {
+     "rawClicks": 3994910,
+     "linkCounters": 3994910,
+     "dailyStatClicks": 3994910
+    },
+    "mongoCommands": {
+     "insert": 7995,
+     "update": 23986,
+     "find": 22752,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 8.1
+   },
+   {
+    "label": "sustained-1-worker",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 120,
+    "requestsPerSec": 7725,
+    "latencyMs": {
+     "p50": 11,
+     "p90": 18,
+     "p99": 22,
+     "max": 6335
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 926951,
+    "stored": {
+     "rawClicks": 927051,
+     "linkCounters": 927051,
+     "dailyStatClicks": 927051
+    },
+    "mongoCommands": {
+     "insert": 1857,
+     "update": 5565,
+     "find": 1617,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 8.9
+   }
+  ],
+  "ablations": [
+   {
+    "label": "cache-off",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 30,
+    "requestsPerSec": 6918,
+    "latencyMs": {
+     "p50": 13,
+     "p90": 20,
+     "p99": 25,
+     "max": 6475
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 207533,
+    "stored": {
+     "rawClicks": 207633,
+     "linkCounters": 207633,
+     "dailyStatClicks": 207633
+    },
+    "mongoCommands": {
+     "insert": 662,
+     "update": 1248,
+     "find": 26987,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 6.4
+   },
+   {
+    "label": "batching-off",
+    "connections": 100,
+    "targetRate": 0,
+    "durationSeconds": 30,
+    "requestsPerSec": 8799,
+    "latencyMs": {
+     "p50": 10,
+     "p90": 13,
+     "p99": 17,
+     "max": 6221
+    },
+    "timeouts": 0,
+    "errors": 0,
+    "redirectsServed": 263953,
+    "stored": {
+     "rawClicks": 101012,
+     "linkCounters": 101012,
+     "dailyStatClicks": 101012
+    },
+    "mongoCommands": {
+     "insert": 101262,
+     "update": 303036,
+     "find": 495,
+     "findAndModify": 0
+    },
+    "drainSecondsAfter": 53.2
+   }
+  ]
+ },
+ "writes": {
+  "current": [
+   {
+    "visitors": "new",
+    "writers": 1,
+    "clicks": 40000,
+    "seconds": 4.11,
+    "clicksPerSecond": 9732,
+    "perWriter": [
+     9726
+    ]
+   },
+   {
+    "visitors": "new",
+    "writers": 2,
+    "clicks": 80000,
+    "seconds": 4.62,
+    "clicksPerSecond": 17316,
+    "perWriter": [
+     8658,
+     8659
+    ]
+   },
+   {
+    "visitors": "new",
+    "writers": 4,
+    "clicks": 160000,
+    "seconds": 5.89,
+    "clicksPerSecond": 27165,
+    "perWriter": [
+     6787,
+     6791,
+     6791,
+     7089
+    ]
+   },
+   {
+    "visitors": "new",
+    "writers": 8,
+    "clicks": 320000,
+    "seconds": 9.15,
+    "clicksPerSecond": 34973,
+    "perWriter": [
+     4373,
+     4418,
+     4432,
+     4434,
+     4463,
+     4505,
+     4547,
+     4609
+    ]
+   },
+   {
+    "visitors": "repeat",
+    "writers": 1,
+    "clicks": 40000,
+    "seconds": 3.84,
+    "clicksPerSecond": 10417,
+    "perWriter": [
+     10420
+    ]
+   },
+   {
+    "visitors": "repeat",
+    "writers": 2,
+    "clicks": 80000,
+    "seconds": 4.28,
+    "clicksPerSecond": 18692,
+    "perWriter": [
+     9339,
+     9339
+    ]
+   },
+   {
+    "visitors": "repeat",
+    "writers": 4,
+    "clicks": 160000,
+    "seconds": 5.59,
+    "clicksPerSecond": 28623,
+    "perWriter": [
+     7161,
+     7162,
+     7163,
+     7168
+    ]
+   },
+   {
+    "visitors": "repeat",
+    "writers": 8,
+    "clicks": 320000,
+    "seconds": 8.54,
+    "clicksPerSecond": 37471,
+    "perWriter": [
+     4683,
+     4707,
+     4744,
+     4744,
+     4781,
+     4810,
+     4836,
+     4883
+    ]
+   }
+  ],
+  "withAndWithoutAllTimeStats": [
+   {
+    "variant": "current",
+    "round": 1,
+    "visitors": "new",
+    "writers": 1,
+    "clicksPerSecond": 8457
+   },
+   {
+    "variant": "without-linkstat",
+    "round": 1,
+    "visitors": "new",
+    "writers": 1,
+    "clicksPerSecond": 10025
+   },
+   {
+    "variant": "current",
+    "round": 1,
+    "visitors": "new",
+    "writers": 8,
+    "clicksPerSecond": 35088
+   },
+   {
+    "variant": "without-linkstat",
+    "round": 1,
+    "visitors": "new",
+    "writers": 8,
+    "clicksPerSecond": 46444
+   },
+   {
+    "variant": "current",
+    "round": 1,
+    "visitors": "repeat",
+    "writers": 1,
+    "clicksPerSecond": 10127
+   },
+   {
+    "variant": "without-linkstat",
+    "round": 1,
+    "visitors": "repeat",
+    "writers": 1,
+    "clicksPerSecond": 11364
+   },
+   {
+    "variant": "current",
+    "round": 1,
+    "visitors": "repeat",
+    "writers": 8,
+    "clicksPerSecond": 36322
+   },
+   {
+    "variant": "without-linkstat",
+    "round": 1,
+    "visitors": "repeat",
+    "writers": 8,
+    "clicksPerSecond": 47761
+   },
+   {
+    "variant": "current",
+    "round": 2,
+    "visitors": "new",
+    "writers": 1,
+    "clicksPerSecond": 8909
+   },
+   {
+    "variant": "without-linkstat",
+    "round": 2,
+    "visitors": "new",
+    "writers": 1,
+    "clicksPerSecond": 10204
+   },
+   {
+    "variant": "current",
+    "round": 2,
+    "visitors": "new",
+    "writers": 8,
+    "clicksPerSecond": 33970
+   },
+   {
+    "variant": "without-linkstat",
+    "round": 2,
+    "visitors": "new",
+    "writers": 8,
+    "clicksPerSecond": 44506
+   },
+   {
+    "variant": "current",
+    "round": 2,
+    "visitors": "repeat",
+    "writers": 1,
+    "clicksPerSecond": 9926
+   },
+   {
+    "variant": "without-linkstat",
+    "round": 2,
+    "visitors": "repeat",
+    "writers": 1,
+    "clicksPerSecond": 11268
+   },
+   {
+    "variant": "current",
+    "round": 2,
+    "visitors": "repeat",
+    "writers": 8,
+    "clicksPerSecond": 36446
+   },
+   {
+    "variant": "without-linkstat",
+    "round": 2,
+    "visitors": "repeat",
+    "writers": 8,
+    "clicksPerSecond": 49459
+   }
+  ],
+  "beforeVisitorMemory": [
+   {
+    "visitors": "new",
+    "writers": 2,
+    "clicks": 40000,
+    "clicksPerSecond": 19139
+   },
+   {
+    "visitors": "new",
+    "writers": 4,
+    "clicks": 80000,
+    "clicksPerSecond": 33898
+   },
+   {
+    "visitors": "new",
+    "writers": 8,
+    "clicks": 160000,
+    "clicksPerSecond": 47337
+   },
+   {
+    "visitors": "repeat",
+    "writers": 2,
+    "clicks": 40000,
+    "clicksPerSecond": 14184
+   },
+   {
+    "visitors": "repeat",
+    "writers": 4,
+    "clicks": 80000,
+    "clicksPerSecond": 23055
+   },
+   {
+    "visitors": "repeat",
+    "writers": 8,
+    "clicks": 160000,
+    "clicksPerSecond": 1980
+   }
+  ],
+  "afterVisitorMemoryBeforeAllTimeStats": [
+   {
+    "visitors": "new",
+    "writers": 1,
+    "clicks": 40000,
+    "seconds": 4.01,
+    "clicksPerSecond": 9975,
+    "perWriter": [
+     9964
+    ]
+   },
+   {
+    "visitors": "new",
+    "writers": 2,
+    "clicks": 80000,
+    "seconds": 4.26,
+    "clicksPerSecond": 18779,
+    "perWriter": [
+     9381,
+     9382
+    ]
+   },
+   {
+    "visitors": "new",
+    "writers": 4,
+    "clicks": 160000,
+    "seconds": 4.94,
+    "clicksPerSecond": 32389,
+    "perWriter": [
+     8103,
+     8125,
+     8191,
+     8294
+    ]
+   },
+   {
+    "visitors": "new",
+    "writers": 8,
+    "clicks": 320000,
+    "seconds": 7.47,
+    "clicksPerSecond": 42838,
+    "perWriter": [
+     5357,
+     5361,
+     5362,
+     5373,
+     5400,
+     5458,
+     5570,
+     5591
+    ]
+   },
+   {
+    "visitors": "repeat",
+    "writers": 1,
+    "clicks": 40000,
+    "seconds": 3.37,
+    "clicksPerSecond": 11869,
+    "perWriter": [
+     11855
+    ]
+   },
+   {
+    "visitors": "repeat",
+    "writers": 2,
+    "clicks": 80000,
+    "seconds": 3.69,
+    "clicksPerSecond": 21680,
+    "perWriter": [
+     10836,
+     10837
+    ]
+   },
+   {
+    "visitors": "repeat",
+    "writers": 4,
+    "clicks": 160000,
+    "seconds": 4.3,
+    "clicksPerSecond": 37209,
+    "perWriter": [
+     9304,
+     9304,
+     9305,
+     9318
+    ]
+   },
+   {
+    "visitors": "repeat",
+    "writers": 8,
+    "clicks": 320000,
+    "seconds": 6.27,
+    "clicksPerSecond": 51037,
+    "perWriter": [
+     6377,
+     6435,
+     6462,
+     6507,
+     6512,
+     6524,
+     6590,
+     6596
+    ]
+   }
+  ]
+ },
+ "analytics": [
+  {
+   "label": "new-heavy-10000",
+   "requestsPerSec": 992,
+   "latencyMs": {
+    "p50": 9,
+    "p90": 12,
+    "p99": 16,
+    "max": 59
+   },
+   "total": 14877,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 14877
+    }
+   }
+  },
+  {
+   "label": "baseline-heavy-10000",
+   "requestsPerSec": 359,
+   "latencyMs": {
+    "p50": 27,
+    "p90": 37,
+    "p99": 49,
+    "max": 76
+   },
+   "total": 5385,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 5385
+    }
+   }
+  },
+  {
+   "label": "new-heavy-100000",
+   "requestsPerSec": 1028,
+   "latencyMs": {
+    "p50": 9,
+    "p90": 12,
+    "p99": 15,
+    "max": 32
+   },
+   "total": 15415,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 15415
+    }
+   }
+  },
+  {
+   "label": "baseline-heavy-100000",
+   "requestsPerSec": 40,
+   "latencyMs": {
+    "p50": 238,
+    "p90": 327,
+    "p99": 402,
+    "max": 443
+   },
+   "total": 607,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 607
+    }
+   }
+  },
+  {
+   "label": "new-heavy-1000000",
+   "requestsPerSec": 1014,
+   "latencyMs": {
+    "p50": 9,
+    "p90": 12,
+    "p99": 15,
+    "max": 32
+   },
+   "total": 15209,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 15209
+    }
+   }
+  },
+  {
+   "label": "baseline-heavy-1000000",
+   "requestsPerSec": 3,
+   "latencyMs": {
+    "p50": 2657,
+    "p90": 2820,
+    "p99": 3248,
+    "max": 3248
+   },
+   "total": 50,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 50
+    }
+   }
+  },
+  {
+   "label": "new-aged-30",
+   "requestsPerSec": 1016,
+   "latencyMs": {
+    "p50": 9,
+    "p90": 12,
+    "p99": 15,
+    "max": 36
+   },
+   "total": 15243,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 15243
+    }
+   }
+  },
+  {
+   "label": "baseline-aged-30",
+   "requestsPerSec": 767,
+   "latencyMs": {
+    "p50": 12,
+    "p90": 15,
+    "p99": 20,
+    "max": 32
+   },
+   "total": 11498,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 11498
+    }
+   }
+  },
+  {
+   "label": "new-aged-90",
+   "requestsPerSec": 1011,
+   "latencyMs": {
+    "p50": 9,
+    "p90": 12,
+    "p99": 14,
+    "max": 36
+   },
+   "total": 15158,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 15158
+    }
+   }
+  },
+  {
+   "label": "baseline-aged-90",
+   "requestsPerSec": 614,
+   "latencyMs": {
+    "p50": 16,
+    "p90": 21,
+    "p99": 26,
+    "max": 43
+   },
+   "total": 9208,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 9208
+    }
+   }
+  },
+  {
+   "label": "new-aged-365",
+   "requestsPerSec": 983,
+   "latencyMs": {
+    "p50": 9,
+    "p90": 12,
+    "p99": 15,
+    "max": 35
+   },
+   "total": 14743,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 14743
+    }
+   }
+  },
+  {
+   "label": "baseline-aged-365",
+   "requestsPerSec": 263,
+   "latencyMs": {
+    "p50": 36,
+    "p90": 52,
+    "p99": 68,
+    "max": 114
+   },
+   "total": 3947,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 3947
+    }
+   }
+  },
+  {
+   "label": "new-aged-730",
+   "requestsPerSec": 1006,
+   "latencyMs": {
+    "p50": 9,
+    "p90": 12,
+    "p99": 15,
+    "max": 32
+   },
+   "total": 15092,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 15092
+    }
+   }
+  },
+  {
+   "label": "baseline-aged-730",
+   "requestsPerSec": 144,
+   "latencyMs": {
+    "p50": 67,
+    "p90": 96,
+    "p99": 128,
+    "max": 205
+   },
+   "total": 2153,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 2153
+    }
+   }
+  }
+ ],
+ "analyticsSingleRequestsOriginal1M": [
+  {
+   "single": "baseline-heavy-1000000",
+   "seconds": 0.597629,
+   "status": 200
+  },
+  {
+   "single": "baseline-heavy-1000000",
+   "seconds": 0.60604,
+   "status": 200
+  },
+  {
+   "single": "baseline-heavy-1000000",
+   "seconds": 0.636572,
+   "status": 200
+  }
+ ],
+ "analyticsEarlierRunDailyStatsOnly": [
+  {
+   "label": "new-heavy-10000",
+   "requestsPerSec": 513,
+   "latencyMs": {
+    "p50": 19,
+    "p90": 23,
+    "p99": 28,
+    "max": 68
+   },
+   "total": 7693,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 7693
+    }
+   }
+  },
+  {
+   "label": "baseline-heavy-10000",
+   "requestsPerSec": 322,
+   "latencyMs": {
+    "p50": 30,
+    "p90": 41,
+    "p99": 55,
+    "max": 106
+   },
+   "total": 4834,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 4834
+    }
+   }
+  },
+  {
+   "label": "new-heavy-100000",
+   "requestsPerSec": 529,
+   "latencyMs": {
+    "p50": 18,
+    "p90": 22,
+    "p99": 26,
+    "max": 37
+   },
+   "total": 7940,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 7940
+    }
+   }
+  },
+  {
+   "label": "baseline-heavy-100000",
+   "requestsPerSec": 40,
+   "latencyMs": {
+    "p50": 245,
+    "p90": 337,
+    "p99": 411,
+    "max": 459
+   },
+   "total": 593,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 593
+    }
+   }
+  },
+  {
+   "label": "new-heavy-1000000",
+   "requestsPerSec": 534,
+   "latencyMs": {
+    "p50": 18,
+    "p90": 22,
+    "p99": 26,
+    "max": 37
+   },
+   "total": 8015,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 8015
+    }
+   }
+  },
+  {
+   "label": "baseline-heavy-1000000",
+   "requestsPerSec": 4,
+   "latencyMs": {
+    "p50": 2409,
+    "p90": 2743,
+    "p99": 3367,
+    "max": 3367
+   },
+   "total": 60,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 60
+    }
+   }
+  },
+  {
+   "label": "new-aged-30",
+   "requestsPerSec": 782,
+   "latencyMs": {
+    "p50": 12,
+    "p90": 15,
+    "p99": 18,
+    "max": 28
+   },
+   "total": 11725,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 11725
+    }
+   }
+  },
+  {
+   "label": "baseline-aged-30",
+   "requestsPerSec": 723,
+   "latencyMs": {
+    "p50": 13,
+    "p90": 16,
+    "p99": 22,
+    "max": 105
+   },
+   "total": 10842,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 10842
+    }
+   }
+  },
+  {
+   "label": "new-aged-90",
+   "requestsPerSec": 437,
+   "latencyMs": {
+    "p50": 22,
+    "p90": 27,
+    "p99": 31,
+    "max": 45
+   },
+   "total": 6562,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 6562
+    }
+   }
+  },
+  {
+   "label": "baseline-aged-90",
+   "requestsPerSec": 571,
+   "latencyMs": {
+    "p50": 17,
+    "p90": 22,
+    "p99": 30,
+    "max": 86
+   },
+   "total": 8559,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 8559
+    }
+   }
+  },
+  {
+   "label": "new-aged-365",
+   "requestsPerSec": 140,
+   "latencyMs": {
+    "p50": 70,
+    "p90": 84,
+    "p99": 97,
+    "max": 141
+   },
+   "total": 2102,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 2102
+    }
+   }
+  },
+  {
+   "label": "baseline-aged-365",
+   "requestsPerSec": 243,
+   "latencyMs": {
+    "p50": 39,
+    "p90": 56,
+    "p99": 76,
+    "max": 140
+   },
+   "total": 3644,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 3644
+    }
+   }
+  },
+  {
+   "label": "new-aged-730",
+   "requestsPerSec": 70,
+   "latencyMs": {
+    "p50": 140,
+    "p90": 170,
+    "p99": 200,
+    "max": 252
+   },
+   "total": 1055,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 1055
+    }
+   }
+  },
+  {
+   "label": "baseline-aged-730",
+   "requestsPerSec": 137,
+   "latencyMs": {
+    "p50": 70,
+    "p90": 101,
+    "p99": 139,
+    "max": 260
+   },
+   "total": 2050,
+   "errors": 0,
+   "timeouts": 0,
+   "statusCodes": {
+    "200": {
+     "count": 2050
+    }
+   }
+  }
+ ],
+ "clickLimit": [
+  {
+   "code": "limit-1797154591660",
+   "limit": 1000,
+   "requests": 5000,
+   "concurrency": 100,
+   "seconds": 1.244,
+   "outcomes": {
+    "https://example.com/limited": 1000,
+    "/link-expired": 4000
+   },
+   "totalClicksStored": 1000
+  },
+  {
+   "code": "limit-1797154593074",
+   "limit": 1000,
+   "requests": 5000,
+   "concurrency": 100,
+   "seconds": 0.672,
+   "outcomes": {
+    "https://example.com/limited": 1000,
+    "/link-expired": 4000
+   },
+   "totalClicksStored": 1000
+  }
+ ],
+ "cacheMemory": [
+  {
+   "kind": "links",
+   "entries": 10000,
+   "heapBytes": 3130344,
+   "bytesPerEntry": 313
+  },
+  {
+   "kind": "links",
+   "entries": 100000,
+   "heapBytes": 27939968,
+   "bytesPerEntry": 279
+  },
+  {
+   "kind": "visitors",
+   "entries": 100000,
+   "heapBytes": 30173216,
+   "bytesPerEntry": 302
+  }
+ ],
+ "allTimeStatsCheckAfterAllRuns": {
+  "allTimeStatClicks": 22286883,
+  "dailyStatClicks": 23726883,
+  "clicksWrittenWithoutAllTimeStats": 1440000
+ }
+}

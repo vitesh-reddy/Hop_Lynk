@@ -1,4 +1,4 @@
-import { signupService, loginService, logoutService } from '../services/auth.service.js';
+import { signupService, loginService, logoutService, demoLoginService, deleteAccountService } from '../services/auth.service.js';
 
 export const signup = async (req, res, next) => {
   try {
@@ -26,6 +26,15 @@ export const login = async (req, res, next) => {
   }
 };
 
+export const demoLogin = async (req, res, next) => {
+  try {
+    const user = await demoLoginService(res);
+    res.status(200).json({ success: true, message: 'Signed in to the demo', data: user });
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const logout = (req, res, next) => {
   try {
     logoutService(res);
@@ -37,4 +46,13 @@ export const logout = (req, res, next) => {
 
 export const getMe = (req, res) => {
   res.status(200).json({ success: true, data: req.user });
+};
+
+export const deleteAccount = async (req, res, next) => {
+  try {
+    await deleteAccountService(req.user._id, req.body?.password, res);
+    res.status(200).json({ success: true, message: 'Account deleted' });
+  } catch (err) {
+    next(err);
+  }
 };

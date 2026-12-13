@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from './Button';
 
-export const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
+export const Modal = ({ isOpen, onClose, title, children }) => {
   const overlayRef = useRef(null);
 
   useEffect(() => {
@@ -22,13 +22,6 @@ export const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
 
   if (!isOpen) return null;
 
-  const sizeClasses = {
-    sm: 'max-w-sm',
-    md: 'max-w-lg',
-    lg: 'max-w-2xl',
-    xl: 'max-w-4xl',
-  };
-
   const handleOverlayClick = (e) => {
     if (e.target === overlayRef.current) onClose();
   };
@@ -37,34 +30,30 @@ export const Modal = ({ isOpen, onClose, title, children, size = 'md' }) => {
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ background: 'rgba(2, 6, 23, 0.55)', animation: 'fadeIn 0.2s ease' }}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-overlay"
     >
       <div
-        className={`
-          relative w-full ${sizeClasses[size]}
-          bg-(--card) border border-(--border)]
-          rounded-xl shadow-xl
-          animate-fade-in-up
-        `}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        className="relative w-full max-w-sm max-h-[calc(100vh-2rem)] overflow-y-auto rounded-sheet bg-surface p-7 shadow-float motion-safe:animate-rise"
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-(--border)">
-          <h2 className="text-base font-semibold text-(--text-primary)">{title}</h2>
+        <div className="flex items-start justify-between gap-4">
+          <h2 id="modal-title" className="text-2xl font-extrabold tracking-tight font-stretch-condensed text-ink">{title}</h2>
           <Button
             variant="ghost"
             size="icon"
             onClick={onClose}
             id="modal-close-btn"
-            aria-label="Close modal"
+            aria-label="Close"
+            className="-mr-2 -mt-1"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </Button>
         </div>
-        {/* Body */}
-        <div className="p-6">{children}</div>
+        <div className="mt-5">{children}</div>
       </div>
     </div>,
     document.body

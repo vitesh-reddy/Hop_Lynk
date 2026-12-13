@@ -38,29 +38,23 @@ export const QRCodeModal = ({ isOpen, onClose, url }) => {
   };
 
   return (
-    <Modal isOpen={isOpen} onClose={onClose} title="QR Code" size="sm">
+    <Modal isOpen={isOpen} onClose={onClose} title="QR code">
       <div className="flex flex-col items-center gap-6">
-        <div
-          ref={qrRef}
-          className="p-4 bg-white rounded-xl border border-(--border) shadow-md"
-        >
+        <div ref={qrRef} className="rounded-sheet bg-white p-5">
           <QRCodeSVG
             value={shortUrl}
-            size={200}
+            size={208}
             level="H"
             includeMargin={false}
-            fgColor="#0f172a"
+            fgColor="#0b0f33"
           />
         </div>
 
-        <div className="w-full text-center space-y-1">
-          <p className="text-xs text-(--text-muted)">Short URL</p>
-          <p className="text-sm font-medium text-(--color-brand-600) break-all">{shortUrl}</p>
-        </div>
+        <p className="w-full text-center font-mono text-sm font-semibold text-brand break-all">{shortUrl}</p>
 
         <div className="flex gap-3 w-full">
           <Button variant="secondary" onClick={onClose} className="flex-1">
-            Close
+            Done
           </Button>
           <Button onClick={handleDownload} className="flex-1" id="qr-download-btn">
             Download PNG

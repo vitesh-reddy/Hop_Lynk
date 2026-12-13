@@ -24,7 +24,7 @@ export const LoginForm = () => {
   const onSubmit = async (data) => {
     try {
       await login(data);
-      toast.success('Welcome back! 👋');
+      toast.success('Signed in');
       navigate(from, { replace: true });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Login failed. Please try again.');
@@ -35,7 +35,7 @@ export const LoginForm = () => {
     <button
       type="button"
       onClick={() => setShowPassword((s) => !s)}
-      className="text-(--text-muted) hover:text-(--text-secondary) transition-colors"
+      className="rounded-full p-1 text-faint hover:text-ink transition-colors"
       tabIndex={-1}
       aria-label={showPassword ? 'Hide password' : 'Show password'}
     >
@@ -77,16 +77,16 @@ export const LoginForm = () => {
       <Button
         type="submit"
         size="lg"
-        className="w-full mt-2"
+        className="mt-2 w-full"
         isLoading={isSubmitting}
         id="login-submit-btn"
       >
         Sign in
       </Button>
 
-      <p className="text-center text-sm text-(--text-muted)">
+      <p className="text-sm text-quiet">
         Don&apos;t have an account?{' '}
-        <Link to="/signup" className="text-(--color-brand-600) hover:text-(--color-brand-500) font-medium transition-colors">
+        <Link to="/signup" className="font-semibold text-brand underline decoration-2 underline-offset-4">
           Create one free
         </Link>
       </p>

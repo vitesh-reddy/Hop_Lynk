@@ -17,10 +17,10 @@ export const UrlPagination = ({ pagination, onPageChange }) => {
   };
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-(--border)">
-      <p className="text-sm text-(--text-muted)">
-        Showing <span className="font-medium text-(--text-secondary)">{start}–{end}</span> of{' '}
-        <span className="font-medium text-(--text-secondary)">{total}</span> URLs
+    <nav aria-label="Pages of links" className="flex flex-col sm:flex-row items-center justify-between gap-4 px-6 py-5 border-t border-line">
+      <p className="text-sm text-faint tabular-nums">
+        Showing <span className="font-semibold text-quiet">{start}–{end}</span> of{' '}
+        <span className="font-semibold text-quiet">{total}</span> links
       </p>
 
       <div className="flex items-center gap-1">
@@ -31,13 +31,13 @@ export const UrlPagination = ({ pagination, onPageChange }) => {
           disabled={page === 1}
           id="pagination-prev"
         >
-          Prev
+          Previous
         </Button>
 
         {page > 3 && (
           <>
             <Button variant="ghost" size="sm" onClick={() => onPageChange(1)}>1</Button>
-            {page > 4 && <span className="text-(--text-muted) px-1">…</span>}
+            {page > 4 && <span className="text-faint px-1">…</span>}
           </>
         )}
 
@@ -47,7 +47,8 @@ export const UrlPagination = ({ pagination, onPageChange }) => {
             variant={num === page ? 'primary' : 'ghost'}
             size="sm"
             onClick={() => onPageChange(num)}
-            className={num === page ? '!px-3' : ''}
+            aria-current={num === page ? 'page' : undefined}
+            className="w-9 px-0 tabular-nums"
           >
             {num}
           </Button>
@@ -55,7 +56,7 @@ export const UrlPagination = ({ pagination, onPageChange }) => {
 
         {page < pages - 2 && (
           <>
-            {page < pages - 3 && <span className="text-(--text-muted) px-1">…</span>}
+            {page < pages - 3 && <span className="text-faint px-1">…</span>}
             <Button variant="ghost" size="sm" onClick={() => onPageChange(pages)}>{pages}</Button>
           </>
         )}
@@ -70,6 +71,6 @@ export const UrlPagination = ({ pagination, onPageChange }) => {
           Next
         </Button>
       </div>
-    </div>
+    </nav>
   );
 };

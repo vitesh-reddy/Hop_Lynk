@@ -8,8 +8,8 @@ export const ProtectedRoute = ({ children }) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-(--bg)">
-        <LoadingSpinner size="lg" />
+      <div className="min-h-screen flex items-center justify-center bg-page">
+        <LoadingSpinner />
       </div>
     );
   }

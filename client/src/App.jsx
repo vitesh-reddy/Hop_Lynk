@@ -11,6 +11,8 @@ import { DashboardPage } from './pages/DashboardPage';
 import { AnalyticsPage } from './pages/AnalyticsPage';
 import { LinkNotFoundPage } from './pages/LinkNotFoundPage';
 import { LinkExpiredPage } from './pages/LinkExpiredPage';
+import { UnlockPage } from './pages/UnlockPage';
+import { ProfilePage } from './pages/ProfilePage';
 
 const AppRoutes = () => {
   const { checkAuth } = useAuthStore();
@@ -26,6 +28,7 @@ const AppRoutes = () => {
       <Route path="/signup" element={<SignupPage />} />
       <Route path="/link-not-found" element={<LinkNotFoundPage />} />
       <Route path="/link-expired" element={<LinkExpiredPage />} />
+      <Route path="/unlock/:shortCode" element={<UnlockPage />} />
       <Route
         path="/dashboard"
         element={
@@ -39,6 +42,14 @@ const AppRoutes = () => {
         element={
           <ProtectedRoute>
             <AnalyticsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <ProfilePage />
           </ProtectedRoute>
         }
       />
@@ -56,19 +67,13 @@ function App() {
           position="top-right"
           toastOptions={{
             duration: 4000,
-            style: {
-              background: 'var(--card)',
-              color: 'var(--text-primary)',
-              border: '1px solid var(--border)',
-              borderRadius: '10px',
-              fontSize: '14px',
-              boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
-            },
+            // The library sets its own inline styles, so these take the important flag
+            className: 'bg-ink! text-page! rounded-full! px-5! py-3! text-sm! font-semibold! shadow-float!',
             success: {
-              iconTheme: { primary: '#10b981', secondary: 'white' },
+              iconTheme: { primary: 'var(--ok)', secondary: 'var(--ink)' },
             },
             error: {
-              iconTheme: { primary: '#ef4444', secondary: 'white' },
+              iconTheme: { primary: 'var(--danger)', secondary: 'var(--ink)' },
             },
           }}
         />

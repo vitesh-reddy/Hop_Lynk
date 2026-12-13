@@ -5,7 +5,7 @@ export const SignupPage = () => {
   return (
     <AuthLayout
       title="Create your account"
-      subtitle="Start shortening URLs in seconds — it's free"
+      subtitle="It's free, and you can delete it any time from your profile."
     >
       <SignupForm />
     </AuthLayout>

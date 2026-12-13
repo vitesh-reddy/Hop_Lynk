@@ -34,12 +34,35 @@ const urlSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    maxClicks: {
+      type: Number,
+      default: null,
+      min: [1, 'Click limit must be at least 1'],
+    },
+    isProtected: {
+      type: Boolean,
+      default: false,
+    },
+    passwordHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
     lastVisitedAt: {
       type: Date,
       default: null,
     },
   },
-  { timestamps: true }
+  {
+    timestamps: true,
+    // The password hash never leaves the server, even on a freshly created document
+    toJSON: {
+      transform: (_doc, ret) => {
+        delete ret.passwordHash;
+        return ret;
+      },
+    },
+  }
 );
 
 // Indexes

@@ -1,88 +1,34 @@
 import 'dotenv/config';
-import express from 'express';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import mongoose from 'mongoose';
 
+import app from './app.js';
 import connectDB from './config/db.js';
-import authRoutes from './routes/auth.routes.js';
-import urlRoutes from './routes/url.routes.js';
-import analyticsRoutes from './routes/analytics.routes.js';
-import publicRoutes from './routes/public.routes.js';
-import { requestLogger } from './middleware/logger.middleware.js';
-import { securityHeaders } from './middleware/security.middleware.js';
-import { corsMiddleware } from './middleware/cors.middleware.js';
-import { globalLimiter, authLimiter } from './middleware/rateLimit.middleware.js';
-import { applyBodyParsers } from './middleware/parsers.middleware.js';
-import { apiNotFound, notFound } from './middleware/notFound.middleware.js';
-import { errorHandler } from './middleware/error.middleware.js';
-import { trackAnalytics } from './middleware/track.middleware.js';
-import Url from './models/Url.model.js';
-
-const app = express();
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const clientDistPath = path.join(__dirname, '../client/dist');
-const clientUrl = process.env.CLIENT_URL || '';
-const buildClientUrl = (pagePath) => (clientUrl ? `${clientUrl}${pagePath}` : pagePath);
+import { closeRedis } from './config/redis.js';
+import { flushClicks } from './services/click.service.js';
 
 connectDB();
-app.use(requestLogger());
-app.use(securityHeaders());
-app.use(globalLimiter);
-app.use(corsMiddleware());
-applyBodyParsers(app);
 
-app.get('/health', (req, res) => res.status(200).json({ status: 'OK', timestamp: new Date().toISOString() }));
-
-// ─── Public Redirect Route ────────────────────────────────────
-app.get('/r/:shortCode', async (req, res, next) => {
-  try {
-    const url = await Url.findOne({ shortCode: req.params.shortCode });
-
-    if (!url) return res.redirect(302, buildClientUrl('/link-not-found'));
-
-    if (!url.isActive) return res.redirect(302, buildClientUrl('/link-expired'));
-
-    if (url.expiresAt && new Date() > new Date(url.expiresAt))
-      return res.redirect(302, buildClientUrl('/link-expired'));
-
-    // Redirect user immediately
-    res.redirect(302, url.originalUrl);
-
-    // Fire-and-forget analytics (after redirect is sent)
-    Promise.all([
-      Url.findByIdAndUpdate(url._id, {
-        $inc: { totalClicks: 1 },
-        lastVisitedAt: new Date()
-      }),
-      trackAnalytics(req, url._id)
-    ]).catch((err) => console.error('Post-redirect update error:', err.message));
-  } catch (err) {
-    next(err);
-  }
-});
-
-// ─── API Routes ───────────────────────────────────────────────
-app.use('/api/auth', authLimiter, authRoutes);
-app.use('/api/urls', urlRoutes);
-app.use('/api/analytics', analyticsRoutes);
-app.use('/api/public', publicRoutes);
-
-app.use(apiNotFound);
-
-if (process.env.NODE_ENV === 'production') {
-  app.use(express.static(clientDistPath));
-  app.get('*', (req, res) => {
-    res.sendFile(path.join(clientDistPath, 'index.html'));
+// On Vercel the platform calls the exported app, so nothing listens here.
+// Elsewhere the API binds to 127.0.0.1 unless HOST says otherwise, for
+// example HOST=0.0.0.0 inside a container or behind a load balancer.
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 3000;
+  const HOST = process.env.HOST || '127.0.0.1';
+  const server = app.listen(PORT, HOST, () => {
+    console.log(`Server running on ${HOST}:${server.address().port} [${process.env.NODE_ENV || 'development'}]`);
   });
-} else app.use(notFound);
 
-app.use(errorHandler);
-
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT} [${process.env.NODE_ENV || 'development'}]`);
-});
+  // Finish in-flight requests and write buffered clicks before exiting
+  const shutdown = (signal) => {
+    console.log(`${signal} received, shutting down`);
+    server.close(async () => {
+      await flushClicks();
+      await Promise.all([mongoose.disconnect(), closeRedis()]);
+      process.exit(0);
+    });
+  };
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
+  process.once('SIGINT', () => shutdown('SIGINT'));
+}
 
 export default app;

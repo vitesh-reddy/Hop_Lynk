@@ -1,186 +1,180 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
-
-/* ─── Tailwind v4 Custom Theme ───────────────────────────────── */
-@theme {
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-200: #99f6e4;
-  --color-brand-300: #5eead4;
-  --color-brand-400: #2dd4bf;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0f766e;
-  --color-brand-700: #115e59;
-  --color-brand-800: #134e4a;
-  --color-brand-900: #0f3d3a;
-  --color-brand-950: #082f2c;
-
-  --color-surface-light: #ffffff;
-  --color-bg-light: #f6f7f9;
-  --color-card-light: #ffffff;
-  --color-border-light: #e1e5eb;
-  --color-text-primary-light: #0f172a;
-  --color-text-secondary-light: #334155;
-  --color-text-muted-light: #64748b;
-
-  --color-surface-dark: #1a1e26;
-  --color-bg-dark: #161a22;
-  --color-card-dark: #202632;
-  --color-border-dark: #2f3746;
-  --color-text-primary-dark: #d9e2ee;
-  --color-text-secondary-dark: #b8c4d3;
-  --color-text-muted-dark: #98a6b8;
-
-  --font-family-sans: 'IBM Plex Sans', 'Satoshi', 'Geist', system-ui, -apple-system, sans-serif;
-
-  --radius-sm: 0.375rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.625rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
-  --radius-3xl: 1.25rem;
-}
 
 /* ─── Dark Mode Variant ──────────────────────────────────────── */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ─── CSS Variables (Theme Tokens) ──────────────────────────── */
+/* ─── Tailwind v4 Custom Theme ───────────────────────────────── */
+@theme {
+  --font-sans: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  /* Only short codes are set in the mono */
+  --font-mono: 'Martian Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Type scale from The Elements of Typographic Style: 12 14 16 18 21 24 36 48 60 72, then the display size */
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.35;
+  --text-4xl--line-height: 1.05;
+  --text-5xl--line-height: 0.98;
+  --text-6xl--line-height: 0.94;
+  --text-7xl--line-height: 0.9;
+  --text-display: clamp(4rem, 9vw, 9.375rem);
+  --text-display--line-height: 0.9;
+
+  /* Radius grows with the size of the thing: controls, then sheets; colour fields have none */
+  --radius-control: 0.875rem;
+  --radius-sheet: 1.75rem;
+
+  /* Only floating things cast a shadow, tinted with the field colour */
+  --shadow-float: 0 22px 48px -20px rgb(31 43 214 / 0.5);
+
+  --animate-rise: rise 760ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  /* The same rise, started after what it follows on the page */
+  --animate-rise-soon: rise 760ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both;
+  --animate-rise-later: rise 760ms cubic-bezier(0.2, 0.8, 0.2, 1) 260ms both;
+  --animate-settle: settle 640ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-unfurl: unfurl 1100ms cubic-bezier(0.65, 0, 0.25, 1) both;
+  --animate-grow: grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-flash: flash 1800ms ease-out both;
+  --animate-drop: drop 160ms ease-out both;
+  --animate-breathe: breathe 1.6s ease-in-out infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(0.45em); }
+  }
+  @keyframes settle {
+    from { opacity: 0; transform: translateY(-0.7em); filter: blur(4px); }
+  }
+  @keyframes unfurl {
+    from { transform: scaleX(0); }
+  }
+  @keyframes grow {
+    from { transform: scaleY(0); }
+  }
+  @keyframes flash {
+    from { background-color: var(--signal-wash); }
+  }
+  @keyframes drop {
+    from { opacity: 0; transform: translateY(-6px); }
+  }
+  @keyframes breathe {
+    50% { opacity: 0.5; }
+  }
+}
+
+/* Colours read the light or dark variables below */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-quiet: var(--quiet);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-edge: var(--edge);
+  --color-brand: var(--brand);
+  --color-field: var(--field);
+  --color-field-deep: var(--field-deep);
+  --color-on-field: var(--on-field);
+  --color-on-field-quiet: var(--on-field-quiet);
+  --color-signal: var(--signal);
+  --color-signal-wash: var(--signal-wash);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-overlay: var(--overlay);
+  --color-cat-1: var(--cat-1);
+  --color-cat-2: var(--cat-2);
+  --color-cat-3: var(--cat-3);
+  --color-cat-4: var(--cat-4);
+  --color-cat-5: var(--cat-5);
+  --color-cat-6: var(--cat-6);
+  --color-cat-7: var(--cat-7);
+  --color-cat-8: var(--cat-8);
+  --color-cat-other: var(--cat-other);
+}
+
+/* ─── Light and Dark Tokens ──────────────────────────────────── */
 :root {
-  --bg: var(--color-bg-light);
-  --surface: var(--color-surface-light);
-  --card: var(--color-card-light);
-  --border: var(--color-border-light);
-  --text-primary: var(--color-text-primary-light);
-  --text-secondary: var(--color-text-secondary-light);
-  --text-muted: var(--color-text-muted-light);
+  color-scheme: light;
+  --page: #eef0f8;
+  --surface: #ffffff;
+  --raised: #f5f6fc;
+  --ink: #0b0f33;
+  --quiet: #444a70;
+  --faint: #5c6288;
+  --line: #d9dcec;
+  /* Form controls need a 3:1 edge against the surface */
+  --edge: #8a90b4;
+  --brand: #2333ee;
+  /* The ultramarine colour field */
+  --field: #2a3bff;
+  --field-deep: #1f2bd6;
+  --on-field: #ffffff;
+  --on-field-quiet: #d4d9ff;
+  /* Orange is kept for live activity: hop pills, today's clicks, a new link */
+  --signal: #ff5a1f;
+  --signal-wash: rgb(255 90 31 / 0.18);
+  --danger: #c21f1a;
+  --ok: #0e7a3e;
+  --warn: #8f5600;
+  --overlay: rgb(11 15 51 / 0.55);
+  /* The validated categorical palette, in its fixed order */
+  --cat-1: #257de0;
+  --cat-2: #f47230;
+  --cat-3: #00b894;
+  --cat-4: #f2a600;
+  --cat-5: #ee7fac;
+  --cat-6: #008a17;
+  --cat-7: #6a4ce2;
+  --cat-8: #ec4647;
+  --cat-other: #b4b8cf;
 }
 
 :root.dark {
-  --bg: var(--color-bg-dark);
-  --surface: var(--color-surface-dark);
-  --card: var(--color-card-dark);
-  --border: var(--color-border-dark);
-  --text-primary: var(--color-text-primary-dark);
-  --text-secondary: var(--color-text-secondary-dark);
-  --text-muted: var(--color-text-muted-dark);
+  color-scheme: dark;
+  --page: #080b26;
+  --surface: #0f1438;
+  --raised: #161c4a;
+  --ink: #eaecff;
+  --quiet: #b3b8e0;
+  --faint: #9399c6;
+  --line: #222a5e;
+  --edge: #5a62a0;
+  --brand: #8f9aff;
+  --field: #1a24b8;
+  --field-deep: #111888;
+  --on-field: #ffffff;
+  --on-field-quiet: #c9ceff;
+  --signal: #ff6a33;
+  --signal-wash: rgb(255 106 51 / 0.2);
+  --danger: #ff8a80;
+  --ok: #45c98a;
+  --warn: #f0b04a;
+  --overlay: rgb(4 6 24 / 0.75);
+  --cat-1: #338ced;
+  --cat-2: #e76624;
+  --cat-3: #00a888;
+  --cat-4: #d28e05;
+  --cat-5: #e24d8b;
+  --cat-6: #0aac23;
+  --cat-7: #9887ef;
+  --cat-8: #eb6263;
+  --cat-other: #3d4478;
 }
 
 /* ─── Base Styles ────────────────────────────────────────────── */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--page);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-family-sans);
-  background-color: var(--bg);
-  color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  min-height: 100vh;
-}
-
-/* ─── Scrollbar Styling ──────────────────────────────────────── */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--color-border-dark);
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-muted-dark);
-}
-
-/* ─── Gradient Text ──────────────────────────────────────────── */
-.gradient-text {
-  color: var(--color-brand-500);
-}
-
-/* ─── Gradient Button ────────────────────────────────────────── */
-.btn-gradient {
-  background: var(--color-brand-600);
-  border: 1px solid color-mix(in srgb, var(--color-brand-700) 70%, transparent);
-  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.btn-gradient:hover {
-  background-color: var(--color-brand-500);
-  transform: translateY(-1px);
-}
-
-/* ─── Subtle Background Grid ─────────────────────────────────── */
-.surface-grid {
-  background-image:
-    linear-gradient(180deg, rgba(2, 6, 23, 0.02) 0%, rgba(2, 6, 23, 0.0) 100%),
-    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--border) 60%, transparent) 1px, transparent 0);
-  background-size: 100% 100%, 22px 22px;
-}
-
-/* ─── Fade In Animation ──────────────────────────────────────── */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(20px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.5s ease forwards;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.4s ease forwards;
-}
-
-/* ─── Skeleton Shimmer ───────────────────────────────────────── */
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--border) 25%,
-    color-mix(in srgb, var(--color-brand-500) 12%, transparent) 50%,
-    var(--border) 75%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 1.5s infinite;
-  border-radius: var(--radius-md);
-}
-
-/* ─── Input Focus Ring ───────────────────────────────────────── */
-.input-ring:focus {
-  outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand-500) 25%, transparent);
-}
-
-/* ─── Table Styles ───────────────────────────────────────────── */
-.table-row-hover:hover {
-  background-color: color-mix(in srgb, var(--color-brand-500) 6%, transparent);
-}
-
-/* ─── Tooltip ────────────────────────────────────────────────── */
-.tooltip-content {
-  animation: fadeInUp 0.15s ease;
+  /* A colour field sets --focus to its own text colour, so the ring shows on blue too */
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--ink));
+    outline-offset: 3px;
+  }
 }

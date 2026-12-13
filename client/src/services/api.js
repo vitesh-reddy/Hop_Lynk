@@ -10,14 +10,21 @@ const api = axios.create({
   timeout: 15000,
 });
 
+// Pages that need a signed-in user. A 401 anywhere else, such as the landing
+// page asking whether anyone is signed in, leaves the visitor where they are.
+const isProtectedPage = (pathname) =>
+  pathname === '/dashboard' || pathname === '/profile' || pathname.startsWith('/analytics/');
+
 // Response interceptor — handle 401 globally
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (error.response?.status === 401) {
-      // Clear auth state and redirect to login
+    // A request sent with passwordCheck gets 401 for a wrong password, not a lost session
+    if (error.response?.status === 401 && !error.config?.passwordCheck) {
+      // Clear auth state, and redirect to login from a page that needs it
       useAuthStore.getState().clearAuth();
-      if (window.location.pathname !== '/login') {
+      if (isProtectedPage(window.location.pathname)) {
+        console.debug('[api] 401 on a protected page, redirecting to /login'); // remove later
         window.location.href = '/login';
       }
     }

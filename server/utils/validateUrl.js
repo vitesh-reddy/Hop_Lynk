@@ -19,17 +19,26 @@ export const isValidUrl = (url) => {
 };
 
 /**
- * Normalizes a URL — prepends https:// if missing a protocol.
+ * Normalizes a URL — prepends https:// only when no scheme is given, so a
+ * link such as ftp://host keeps its scheme and fails isValidUrl.
  * @param {string} url
  * @returns {string}
  */
 export const normalizeUrl = (url) => {
+  if (typeof url !== 'string') return '';
   const trimmed = url.trim();
-  if (!/^https?:\/\//i.test(trimmed)) {
+  if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed)) {
     return `https://${trimmed}`;
   }
   return trimmed;
 };
+
+/**
+ * Escapes text so it matches literally inside a regular expression.
+ * @param {string} text
+ * @returns {string}
+ */
+export const escapeRegex = (text) => String(text).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 /**
  * Validates a custom alias — alphanumeric, hyphens, underscores only.

@@ -1,22 +1,21 @@
-const variants = {
-  active: 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/25',
-  inactive: 'bg-red-500/10 text-red-500 border border-red-500/25',
-  expired: 'bg-amber-500/10 text-amber-500 border border-amber-500/25',
-  brand: 'bg-(--color-brand-500)]/10 text-(--color-brand-600) border border-(--color-brand-500)]/25',
-  neutral: 'bg-(--bg) text-(--text-secondary) border border-(--border)]',
+const dots = {
+  active: 'bg-ok',
+  inactive: 'bg-faint',
+  expired: 'bg-warn',
 };
 
-export const Badge = ({ children, variant = 'neutral', className = '' }) => {
+export const Badge = ({ children, variant = 'active', className = '' }) => {
   return (
-    <span
-      className={`
-        inline-flex items-center gap-1 px-2.5 py-0.5
-        text-xs font-medium rounded-md
-        ${variants[variant]}
-        ${className}
-      `}
-    >
+    <span className={`inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-quiet ${className}`}>
+      <span className={`h-2 w-2 rounded-full ${dots[variant]}`} aria-hidden="true" />
       {children}
     </span>
   );
+};
+
+export const LinkStatus = ({ url, className }) => {
+  if (!url.isActive) return <Badge variant="inactive" className={className}>Off</Badge>;
+  if (url.expiresAt && new Date() > new Date(url.expiresAt)) return <Badge variant="expired" className={className}>Expired</Badge>;
+  if (url.maxClicks && url.totalClicks >= url.maxClicks) return <Badge variant="expired" className={className}>Limit reached</Badge>;
+  return <Badge variant="active" className={className}>Live</Badge>;
 };

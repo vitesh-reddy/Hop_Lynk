@@ -22,7 +22,7 @@ export const SignupForm = () => {
   const onSubmit = async (data) => {
     try {
       await signup({ name: data.name, email: data.email, password: data.password });
-      toast.success('Account created! Welcome to Hop Lynk 🎉');
+      toast.success('Account created');
       navigate('/dashboard');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Signup failed. Please try again.');
@@ -35,7 +35,7 @@ export const SignupForm = () => {
         label="Full name"
         id="signup-name"
         type="text"
-        placeholder="John Doe"
+        placeholder="Your name"
         autoComplete="name"
         error={errors.name?.message}
         {...register('name', {
@@ -64,8 +64,9 @@ export const SignupForm = () => {
           <button
             type="button"
             onClick={() => setShowPassword((s) => !s)}
-            className="text-(--text-muted) hover:text-(--text-secondary) transition-colors"
+            className="rounded-full p-1 text-faint hover:text-ink transition-colors"
             tabIndex={-1}
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -91,16 +92,16 @@ export const SignupForm = () => {
       <Button
         type="submit"
         size="lg"
-        className="w-full mt-2"
+        className="mt-2 w-full"
         isLoading={isSubmitting}
         id="signup-submit-btn"
       >
         Create account
       </Button>
 
-      <p className="text-center text-sm text-(--text-muted)">
+      <p className="text-sm text-quiet">
         Already have an account?{' '}
-        <Link to="/login" className="text-(--color-brand-600) hover:text-(--color-brand-500) font-medium transition-colors">
+        <Link to="/login" className="font-semibold text-brand underline decoration-2 underline-offset-4">
           Sign in
         </Link>
       </p>

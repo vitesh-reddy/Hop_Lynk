@@ -42,6 +42,30 @@ export const validateAlias = (alias) => {
 };
 
 /**
+ * Validates a link's optional click limit, the same range the API accepts.
+ * @param {string} maxClicks
+ * @returns {string|true}
+ */
+export const validateMaxClicks = (maxClicks) => {
+  if (!maxClicks) return true; // optional
+  const value = Number(maxClicks);
+  if (!Number.isInteger(value) || value < 1) return 'Click limit must be a whole number, 1 or more';
+  if (value > 1_000_000_000) return 'Click limit cannot exceed 1,000,000,000';
+  return true;
+};
+
+/**
+ * Validates a link's optional password.
+ * @param {string} password
+ * @returns {string|true}
+ */
+export const validateLinkPassword = (password) => {
+  if (!password) return true; // optional
+  if (password.length < 4 || password.length > 72) return 'Link password must be 4 to 72 characters';
+  return true;
+};
+
+/**
  * Validates password strength.
  * @param {string} password
  * @returns {string|true}
