@@ -1,6 +1,6 @@
 {
  "date": "2026-12-13",
- "originalCommit": "2777cd0",
+ "baseline": "the app before scaling, with its rate limits raised",
  "machine": "Apple M4 Pro, 14 cores, 48 GB, macOS (kern.ipc.somaxconn 128)",
  "software": "Node.js 18.20.2, MongoDB 6.0.14 with WiredTiger from mongodb-memory-server 9.5.0, autocannon 7.15.0",
  "data": "npm run seed -- --links 1000 --clicks 20 --heavy 10000,100000,1000000 --aged 30,90,365,730",

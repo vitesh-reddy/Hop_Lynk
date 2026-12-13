@@ -7,7 +7,7 @@ The backend is designed for a shortener's real traffic, where nearly every reque
 - Clicks are written in batches.
 - The analytics come from stats added up as clicks arrive.
 
-On one laptop it serves 34,860 redirects a second across eight workers without losing a click, and one worker needs about 10 database round trips per 1,000 clicks, where the original code needed 3,000. The analytics page answers in 9 ms whether a link has ten thousand clicks or a million, and whether it's a month old or two years.
+In a load test on one Apple M4 Pro laptop, with 14 CPU cores and 48 GB of memory, eight worker processes served 34,860 redirects a second from 100 connections and stored every click. MongoDB 6.0 and the load generator ran on the same laptop, so there was no network between the API and the database. One worker makes about 10 database round trips per 1,000 clicks, where the same app before scaling made 3,000. The analytics page answers in 9 ms whether a link has ten thousand clicks or a million, and whether it's a month old or two years.
 
 Live at [hop-lynk.vercel.app](https://hop-lynk.vercel.app).
 
@@ -39,17 +39,20 @@ Every name, link and click in these screenshots is made up, most of them by `npm
 
 ## Built to scale
 
-| | Original code | This code |
-|---|---|---|
-| Redirects per second, one process | 2,351 | 7,740 |
-| Redirects per second, 8 workers | | 34,860 |
-| Median redirect time | 42 ms | 2 ms (8 workers) |
-| MongoDB round trips per 1,000 clicks | 3,000 | 10.2 |
-| Clicks lost at full speed | 0 | 0 |
-| Analytics page, link with 1M clicks | 2,657 ms | 9 ms |
-| Analytics page, link clicked daily for 2 years | 67 ms | 9 ms |
+Before scaling, the app read MongoDB on every redirect, wrote each click during the request, and built the analytics page from every raw click. Both versions ran the same load test on the laptop above. Each row compares one process with one, except the row for eight workers.
 
-![Redirects a second: 2,351 for the original code, 7,740 for the current code on one worker and 34,860 on eight](docs/images/redirect_throughput.png)
+| | Before scaling | After scaling | Improvement |
+|---|---|---|---|
+| Redirects a second, one process | 2,351 | 7,740 | 3.3 times as many |
+| Redirects a second, eight worker processes | runs as one process only | 34,860 | 14.8 times as many |
+| Median redirect time | 42 ms | 11 ms | 3.8 times faster |
+| 99th percentile redirect time | 52 ms | 22 ms | 2.4 times faster |
+| MongoDB round trips per 1,000 clicks | 3,000 | 10.2 | 294 times fewer |
+| Clicks lost at full speed | 0 | 0 | the same |
+| Analytics page, link with 1 million clicks | 2,657 ms | 9 ms | 295 times faster |
+| Analytics page, link with 2 years of daily clicks | 67 ms | 9 ms | 7.4 times faster |
+
+![Redirects a second: 2,351 before scaling, 7,740 after scaling on one worker and 34,860 on eight](docs/images/redirect_throughput.png)
 
 [docs/PERFORMANCE.md](docs/PERFORMANCE.md) has the load tests behind these numbers and how to rerun them. [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains each design choice and what it costs. In short:
 

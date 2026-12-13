@@ -18,7 +18,7 @@ Each path is designed separately below.
 
 ## Redirect path
 
-The original code read MongoDB on every redirect and wrote to it twice. The new code answers most redirects from memory [[CP1](../server/services/redirect.service.js#L36-L79)].
+Before scaling, the app read MongoDB on every redirect and wrote to it twice. After scaling, it answers most redirects from memory [[CP1](../server/services/redirect.service.js#L36-L79)].
 
 1. **An in-memory LRU cache in each API instance**, 10,000 links for 30 seconds by default. A hot link costs no database work at all.
 2. **Redis, when `REDIS_URL` is set,** shares links between instances. A link one instance has loaded is a Redis read for the others, not a MongoDB query.
@@ -38,7 +38,7 @@ Two details keep the cache from leaking load back to MongoDB.
 
 ## Click recording
 
-The original code wrote two documents per click, during the request. The new code redirects first and records clicks in batches [[CP4](../server/services/click.service.js#L86-L213)].
+Before scaling, the app wrote two documents per click, during the request. After scaling, it redirects first and records clicks in batches [[CP4](../server/services/click.service.js#L86-L213)].
 
 - **Each click joins a buffer in memory,** after the redirect has been sent.
 - **The buffer is written** every second, or as soon as it holds 500 clicks, whichever comes first.
@@ -51,7 +51,7 @@ The original code wrote two documents per click, during the request. The new cod
 
   The last three run at the same time.
 
-  The load test measured about 10 round trips per 1,000 clicks on one worker, against 3,000 for the original code, and every click it sent was stored.
+  The load test measured about 10 round trips per 1,000 clicks on one worker, against 3,000 before scaling, and every click it sent was stored.
 - **Every write in a batch is a commutative increment or an insert,** so batches from different instances never conflict, and the order they land in doesn't matter.
 
 What this costs:
@@ -67,9 +67,9 @@ Analytics are allowed to lose about a second of clicks in a crash, and redirects
 
 ## Analytics path
 
-The original analytics page ran a count and five aggregations over every raw click of the link, so its cost grew with the link's popularity. Under ten concurrent requests, the load test timed its median at 27 ms for a link with 10,000 clicks, 238 ms for 100,000 and 2.7 s for 1,000,000.
+Before scaling, the analytics page ran a count and five aggregations over every raw click of the link, so its cost grew with the link's popularity. Under ten concurrent requests, the load test timed its median at 27 ms for a link with 10,000 clicks, 238 ms for 100,000 and 2.7 s for 1,000,000.
 
-The new code keeps two kinds of stats documents, both updated by the same batches that record clicks:
+After scaling, the code keeps two kinds of stats documents, both updated by the same batches that record clicks:
 - a **daily stats document** per link per UTC day
 - an **all-time stats document** per link
 
